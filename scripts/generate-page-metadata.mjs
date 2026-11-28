@@ -5,6 +5,7 @@
  * --check is hermetic and validates the generated Worker manifest against the committed snapshot.
  */
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,6 +38,31 @@ const CHUNK_ORDER = [
   "C3_reconstruction_mechanics", "C4_k6", "C5_failures_robustness",
   "C6_machine_readable_representation"
 ];
+
+const PAGE_SOURCE_PATHS = [
+  "src/index.ts",
+  "src/catalog.mjs",
+  "src/profile.mjs",
+  "src/page-metadata.json",
+  "scripts/generate-page-metadata.mjs"
+];
+
+function pageLastmod() {
+  const value = execFileSync(
+    "git",
+    ["log", "-1", "--format=%cs", "--", ...PAGE_SOURCE_PATHS],
+    { cwd: ROOT, encoding: "utf8" }
+  ).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new Error("Cannot derive an ISO lastmod date from the MCP homepage source history.");
+  }
+  const parsed = new Date(value + "T00:00:00.000Z");
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value ||
+      value > new Date().toISOString().slice(0, 10)) {
+    throw new Error("MCP homepage Git lastmod is invalid or in the future: " + value);
+  }
+  return value;
+}
 
 async function loadRegistry(refresh) {
   if (refresh) {
@@ -127,14 +153,15 @@ function build(raw) {
       page_key: profile.surface.page_key,
       path: "/",
       url: profile.surface.urls[0],
-      entity_id: profile.surface.entity_id
+      entity_id: profile.surface.entity_id,
+      lastmod: pageLastmod()
     },
     chunk_selectors: profile.chunks,
     resolved_keywords: resolved,
     term_rationales: profile.term_rationales
   };
   return {
-    schema_version: "1.1.0",
+    schema_version: "1.2.0",
     site: { repository: REPOSITORY, origin: "https://mcp.danielberanek.cz/" },
     entity_registry: {
       repository: ENTITY_LOCK.registry_repository,

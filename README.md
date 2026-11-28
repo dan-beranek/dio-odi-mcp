@@ -52,7 +52,7 @@ The Reference Vocabulary provides canonical concepts. The Agentic ER and Policy-
 The service root is a single human-readable landing page. Its crawler and machine-discovery documents are served directly by the Worker:
 
 - `/robots.txt` allows public documentation crawling, excludes the protocol and health endpoints, and points to the sitemap.
-- `/sitemap.xml` lists the canonical homepage only; protocol and health endpoints are not indexable website pages.
+- `/sitemap.xml` lists the canonical homepage only, with `lastmod` derived from the latest Git change to its page sources; protocol and health endpoints are not indexable website pages.
 - `/llms.txt` provides a concise service overview, endpoint guidance, tool/resource inventory, version context, and architectural boundaries.
 - `/.well-known/api-catalog` serves an RFC 9727 Linkset catalog for the MCP endpoint, linking the machine-readable MCP contract, service documentation, Server Card, and health endpoint. The Linkset uses `application/linkset+json` with the RFC 9727 profile.
 - `/schemas/mcp-contract-v0.1.1.json` serves the version-controlled machine-readable MCP interface contract; it describes MCP tools, resources, prompts, and protocol boundaries and is not an OpenAPI document.

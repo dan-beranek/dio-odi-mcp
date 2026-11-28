@@ -32,6 +32,18 @@ interface Env {
 const SERVICE_VERSION = packageJson.version;
 const PAGE_PROFILE = PAGE_METADATA.artifacts[0];
 if (!PAGE_PROFILE || PAGE_METADATA.artifacts.length !== 1) throw new Error("Expected exactly one canonical MCP homepage metadata profile");
+const PAGE_LASTMOD = PAGE_PROFILE.page.lastmod;
+if (!/^\d{4}-\d{2}-\d{2}$/.test(PAGE_LASTMOD ?? "")) {
+  throw new Error("The MCP homepage metadata must contain a valid ISO lastmod date.");
+}
+const parsedPageLastmod = new Date(PAGE_LASTMOD + "T00:00:00.000Z");
+if (Number.isNaN(parsedPageLastmod.getTime()) ||
+    parsedPageLastmod.toISOString().slice(0, 10) !== PAGE_LASTMOD ||
+    PAGE_LASTMOD > new Date().toISOString().slice(0, 10)) {
+  throw new Error("The MCP homepage lastmod is invalid or in the future.");
+}
+const PAGE_SITEMAP_XML = SITEMAP_XML.replace("{{LASTMOD}}", PAGE_LASTMOD);
+if (PAGE_SITEMAP_XML.includes("{{LASTMOD}}")) throw new Error("The MCP sitemap lastmod placeholder was not resolved.");
 const PAGE_KEYWORDS = PAGE_PROFILE.resolved_keywords;
 const PAGE_PROFILE_ID = PAGE_PROFILE.profile_id;
 const PAGE_REGISTRY_VERSION = PAGE_METADATA.keyword_registry.registry_version;
@@ -302,7 +314,7 @@ function createServer() {
 
 const MACHINE_DOCUMENTS: Record<string, { content: string; contentType: string; headers?: Record<string, string> }> = {
   "/robots.txt": { content: ROBOTS_TXT, contentType: "text/plain; charset=utf-8" },
-  "/sitemap.xml": { content: SITEMAP_XML, contentType: "application/xml; charset=utf-8" },
+  "/sitemap.xml": { content: PAGE_SITEMAP_XML, contentType: "application/xml; charset=utf-8" },
   "/.well-known/api-catalog": {
     content: API_CATALOG,
     contentType: 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
