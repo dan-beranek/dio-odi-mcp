@@ -130,7 +130,11 @@ function formatScfDate(isoDate) {
 function scfCoverageThrough(feed) {
   const dates = feed.events
     .map((event) => event.date_range_end ?? event.date)
-    .filter((value) => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
+    .filter((value) => {
+      if (typeof value !== "string" || value.length !== 10) return false;
+      const parsed = new Date(value + "T00:00:00Z");
+      return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+    })
     .sort();
   assert.ok(dates.length > 0, "The canonical SCF feed must contain dated events.");
   return dates.at(-1);
