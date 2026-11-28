@@ -21,7 +21,7 @@ test("vocabulary snapshot contains 40 concepts and expected 4-domain / 8-mode ta
 
 test("reference status keeps live SCF metadata separate from the immutable archive snapshot", () => {
   const scf = REFERENCE_STATUS.semanticChangeFeed;
-  assert.equal(scf.liveVersion, "0.1.14");
+  assert.equal(scf.liveVersion, "0.1.15");
   assert.equal(scf.schemaVersion, "0.2.1");
   assert.equal(scf.events, 63);
   assert.equal(scf.coverageThrough, "2026-11-25");
