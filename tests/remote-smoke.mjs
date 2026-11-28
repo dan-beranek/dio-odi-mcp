@@ -202,7 +202,7 @@ await check("homepage publishes the canonical registry-driven page profile", asy
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /name="dio-odi-keyword-profile-id" content="dio-odi-mcp-home"/);
-  assert.match(html, /name="dio-odi-keyword-registry-version" content="2\.11\.0"/);
+  assert.match(html, /name="dio-odi-keyword-registry-version" content="2\.11\.1"/);
   assert.doesNotMatch(html, /__PAGE_(?:KEYWORDS|PROFILE|REGISTRY)/);
   const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
   assert.ok(jsonLdMatch, "Expected homepage JSON-LD");
@@ -230,18 +230,22 @@ await check("homepage publishes the canonical registry-driven page profile", asy
   assert.match(metadataResponse.headers.get("content-type") ?? "", /application\/json/i);
   assert.equal(metadataResponse.headers.get("x-robots-tag"), "noindex");
   const manifest = JSON.parse(metadataBody);
-  assert.equal(manifest.keyword_registry.registry_version, "2.11.0");
+  assert.equal(manifest.keyword_registry.registry_version, "2.11.1");
   const profile = manifest.artifacts.find((item) => item.profile_id === "dio-odi-mcp-home");
   assert.ok(profile, "Expected the canonical MCP homepage profile in the manifest");
   assert.deepEqual(webpage.keywords, profile.resolved_keywords);
   const expectedKeywordMeta = '<meta name="keywords" content="' + profile.resolved_keywords.join(", ") + '">';
   assert.ok(html.includes(expectedKeywordMeta));
-  assert.deepEqual(profile.page, {
+  const { lastmod, ...pageIdentity } = profile.page;
+  assert.deepEqual(pageIdentity, {
     page_key: "service-home",
     path: "/",
     url: "https://mcp.danielberanek.cz/",
     entity_id: "https://mcp.danielberanek.cz/#webpage"
   });
+  assert.match(lastmod, /^\d{4}-\d{2}-\d{2}$/);
+  const parsedLastmod = new Date(lastmod + "T00:00:00.000Z");
+  assert.equal(parsedLastmod.toISOString().slice(0, 10), lastmod);
 });
 
 await check("robots.txt publishes crawler rules and sitemap location", async () => {
@@ -303,6 +307,9 @@ await check("sitemap.xml lists the canonical homepage only", async () => {
   assert.match(body, /<loc>https:\/\/mcp\.danielberanek\.cz\/<\/loc>/);
   const locations = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, value]) => new URL(value));
   assert.deepEqual(locations.map((location) => location.href), ["https://mcp.danielberanek.cz/"]);
+  const lastmod = body.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+  assert.match(lastmod ?? "", /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(new Date(lastmod + "T00:00:00.000Z").toISOString().slice(0, 10), lastmod);
   assert.ok(locations.every((location) => !["/mcp", "/healthz"].some((path) => location.pathname === path || location.pathname.startsWith(`${path}/`))));
 });
 
