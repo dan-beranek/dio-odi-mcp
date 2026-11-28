@@ -30,7 +30,7 @@ test("reference status keeps live SCF metadata separate from the immutable archi
   assert.equal(scf.archiveSnapshot.schemaVersion, "0.2.0");
   assert.equal(scf.archiveSnapshot.events, 45);
   assert.equal(scf.archiveSnapshot.coverageThrough, "2026-11-09");
-  assert.equal(REFERENCE_STATUS.checkedAt, "2026-11-25");
+  assert.equal(REFERENCE_STATUS.checkedAt, "2026-11-26");
   assert.equal(RESOURCE_DOCS["dio-odi://reference/status"].content, REFERENCE_STATUS);
 });
 
