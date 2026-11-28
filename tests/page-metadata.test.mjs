@@ -13,10 +13,14 @@ test("MCP exposes one approved homepage profile from registry 2.11.0", () => {
   assert.equal(profile.scope, "derived-public-webpage");
   assert.equal(profile.page.path, "/");
   assert.equal(profile.page.entity_id, "https://mcp.danielberanek.cz/#webpage");
+  assert.match(profile.page.lastmod, /^\d{4}-\d{2}-\d{2}$/);
+  const lastmod = new Date(profile.page.lastmod + "T00:00:00.000Z");
+  assert.equal(lastmod.toISOString().slice(0, 10), profile.page.lastmod);
+  assert.ok(profile.page.lastmod <= new Date().toISOString().slice(0, 10));
 });
 
 test("MCP shared identities resolve from the pinned Entity Registry", () => {
-  assert.equal(manifest.schema_version, "1.1.0");
+  assert.equal(manifest.schema_version, "1.2.0");
   assert.equal(manifest.entity_registry.version, "0.1.1");
   assert.equal(manifest.entity_registry.commit, "e9a1262f848628ffb365c1d2b961ba21647ded3a");
   assert.equal(manifest.entity_registry.person.id, "https://danielberanek.cz/#person");
