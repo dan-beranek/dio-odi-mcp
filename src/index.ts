@@ -38,9 +38,8 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(PAGE_LASTMOD ?? "")) {
 }
 const parsedPageLastmod = new Date(PAGE_LASTMOD + "T00:00:00.000Z");
 if (Number.isNaN(parsedPageLastmod.getTime()) ||
-    parsedPageLastmod.toISOString().slice(0, 10) !== PAGE_LASTMOD ||
-    PAGE_LASTMOD > new Date().toISOString().slice(0, 10)) {
-  throw new Error("The MCP homepage lastmod is invalid or in the future.");
+    parsedPageLastmod.toISOString().slice(0, 10) !== PAGE_LASTMOD) {
+  throw new Error("The MCP homepage lastmod is not a valid calendar date.");
 }
 const PAGE_SITEMAP_XML = SITEMAP_XML.replace("{{LASTMOD}}", PAGE_LASTMOD);
 if (PAGE_SITEMAP_XML.includes("{{LASTMOD}}")) throw new Error("The MCP sitemap lastmod placeholder was not resolved.");
