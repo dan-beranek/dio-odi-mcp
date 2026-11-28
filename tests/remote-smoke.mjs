@@ -113,6 +113,8 @@ async function fetchLiveScf() {
   assert.equal(typeof feed.schema_version, "string");
   assert.equal(typeof feed.event_count, "number");
   assert.equal(typeof feed.generated_on, "string");
+  assert.ok(Array.isArray(feed.events) && feed.events.length > 0);
+  assert.equal(feed.events.length, feed.event_count);
   return feed;
 }
 
@@ -123,6 +125,15 @@ function formatScfDate(isoDate) {
     year: "numeric",
     timeZone: "UTC"
   }).format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+function scfCoverageThrough(feed) {
+  const dates = feed.events
+    .map((event) => event.date_range_end ?? event.date)
+    .filter((value) => typeof value === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
+    .sort();
+  assert.ok(dates.length > 0, "The canonical SCF feed must contain dated events.");
+  return dates.at(-1);
 }
 
 async function check(name, fn) {
@@ -179,7 +190,7 @@ await check("service root is reachable", async () => {
   assert.match(html, /Live Semantic Change Feed/);
   assert.match(html, /v0\.1\.4/);
   const liveFeed = await fetchLiveScf();
-  const expectedScfStatus = `${liveFeed.feed_version} · schema v${liveFeed.schema_version} · ${liveFeed.event_count} events through ${formatScfDate(liveFeed.generated_on)}`;
+  const expectedScfStatus = `${liveFeed.feed_version} · schema v${liveFeed.schema_version} · ${liveFeed.event_count} events through ${formatScfDate(scfCoverageThrough(liveFeed))}`;
   let statusHtml = html;
   for (let attempt = 0; attempt < 3 && !statusHtml.includes(expectedScfStatus); attempt += 1) {
     // A Worker deployment can propagate to different edge locations a moment apart.
@@ -323,7 +334,7 @@ await check("llms.txt describes the MCP endpoint and its architectural boundarie
   assert.match(body, /get_mutation_guardrail_profile/);
   assert.match(body, /not an authorization service/);
   const liveFeed = await fetchLiveScf();
-  const expectedScfStatus = `${liveFeed.feed_version}, schema v${liveFeed.schema_version}, ${liveFeed.event_count} events through ${liveFeed.generated_on}`;
+  const expectedScfStatus = `${liveFeed.feed_version}, schema v${liveFeed.schema_version}, ${liveFeed.event_count} events through ${scfCoverageThrough(liveFeed)}`;
   assert.ok(body.includes(expectedScfStatus), "llms.txt SCF status must match the canonical live feed.");
 });
 
@@ -405,7 +416,7 @@ for (const uri of EXPECTED_RESOURCES) {
       assert.equal(resourceData.semanticChangeFeed.liveVersion, liveFeed.feed_version);
       assert.equal(resourceData.semanticChangeFeed.schemaVersion, liveFeed.schema_version);
       assert.equal(resourceData.semanticChangeFeed.events, liveFeed.event_count);
-      assert.equal(resourceData.semanticChangeFeed.coverageThrough, liveFeed.generated_on);
+      assert.equal(resourceData.semanticChangeFeed.coverageThrough, scfCoverageThrough(liveFeed));
       assert.equal(resourceData.checkedAt, liveFeed.generated_on);
       assert.equal(resourceData.semanticChangeFeed.archiveSnapshot.feedVersion, "0.1.1");
       assert.equal(resourceData.semanticChangeFeed.archiveSnapshot.events, 45);
@@ -485,7 +496,7 @@ const toolCases = [
     assert.equal(data.semanticChangeFeed.liveVersion, liveFeed.feed_version);
     assert.equal(data.semanticChangeFeed.schemaVersion, liveFeed.schema_version);
     assert.equal(data.semanticChangeFeed.events, liveFeed.event_count);
-    assert.equal(data.semanticChangeFeed.coverageThrough, liveFeed.generated_on);
+    assert.equal(data.semanticChangeFeed.coverageThrough, scfCoverageThrough(liveFeed));
     assert.equal(data.semanticChangeFeed.archiveSnapshot.referenceModelVersion, "0.9.0");
     assert.equal(data.semanticChangeFeed.archiveSnapshot.feedVersion, "0.1.1");
     assert.equal(data.semanticChangeFeed.archiveSnapshot.schemaVersion, "0.2.0");

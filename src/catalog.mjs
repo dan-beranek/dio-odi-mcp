@@ -55,7 +55,7 @@ export const REFERENCE_STATUS = {
     date: "2026-10-09"
   },
   license: "https://creativecommons.org/licenses/by/4.0/",
-  checkedAt: "2026-11-25"
+  checkedAt: "2026-11-26"
 };
 
 const ns = "https://vocab.danielberanek.cz/dio-odi/#";
