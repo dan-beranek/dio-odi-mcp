@@ -13,7 +13,7 @@ export const REFERENCE_STATUS = {
     status: "canonical-reference"
   },
   semanticChangeFeed: {
-    liveVersion: "0.1.14",
+    liveVersion: "0.1.15",
     schemaVersion: "0.2.1",
     events: 63,
     coverageThrough: "2026-11-25",
