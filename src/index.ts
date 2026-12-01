@@ -311,7 +311,13 @@ function createServer() {
   return server;
 }
 
+const BINARY_DOCUMENTS: Record<string, { contentBase64: string; contentType: string }> = {
+  "/favicon.png": { contentBase64: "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", contentType: "image/png" },
+  "/favicon.ico": { contentBase64: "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", contentType: "image/x-icon" }
+};
+
 const MACHINE_DOCUMENTS: Record<string, { content: string; contentType: string; headers?: Record<string, string> }> = {
+  "/favicon.svg": { content: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" viewBox=\"0 0 40 40\" role=\"img\" aria-labelledby=\"title desc\">\n  <title id=\"title\">DIO/ODI MCP</title>\n  <desc id=\"desc\">Six equally styled nodes in a stylized pentagonal-pyramid projection, connected by ten teal lines.</desc>\n  <g fill=\"none\" stroke=\"#20B6A6\" stroke-width=\"1.6\" stroke-linecap=\"round\">\n    <line x1=\"20\" y1=\"7\" x2=\"33\" y2=\"16\"/>\n    <line x1=\"20\" y1=\"7\" x2=\"7\" y2=\"16\"/>\n    <line x1=\"7\" y1=\"16\" x2=\"12\" y2=\"31\"/>\n    <line x1=\"12\" y1=\"31\" x2=\"28\" y2=\"31\"/>\n    <line x1=\"28\" y1=\"31\" x2=\"33\" y2=\"16\"/>\n    <line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"7\"/>\n    <line x1=\"20\" y1=\"20\" x2=\"33\" y2=\"16\"/>\n    <line x1=\"20\" y1=\"20\" x2=\"28\" y2=\"31\"/>\n    <line x1=\"20\" y1=\"20\" x2=\"12\" y2=\"31\"/>\n    <line x1=\"20\" y1=\"20\" x2=\"7\" y2=\"16\"/>\n  </g>\n  <g fill=\"#f7f8fb\" stroke=\"#080b12\" stroke-width=\"1.6\">\n    <circle cx=\"20\" cy=\"7\" r=\"3\"/>\n    <circle cx=\"33\" cy=\"16\" r=\"3\"/>\n    <circle cx=\"28\" cy=\"31\" r=\"3\"/>\n    <circle cx=\"12\" cy=\"31\" r=\"3\"/>\n    <circle cx=\"7\" cy=\"16\" r=\"3\"/>\n    <circle cx=\"20\" cy=\"20\" r=\"3\"/>\n  </g>\n</svg>\n", contentType: "image/svg+xml" },
   "/robots.txt": { content: ROBOTS_TXT, contentType: "text/plain; charset=utf-8" },
   "/sitemap.xml": { content: PAGE_SITEMAP_XML, contentType: "application/xml; charset=utf-8" },
   "/.well-known/api-catalog": {
@@ -339,6 +345,9 @@ const HOME_PAGE_HTML = `<!doctype html>
 <meta name="dio-odi-keyword-registry-version" content="__PAGE_REGISTRY_VERSION__">
 <link rel="describedby" type="application/json" href="/resolved-page-metadata.json">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32">
 <link rel="canonical" href="https://mcp.danielberanek.cz/">
 <link rel="sitemap" type="application/xml" href="https://mcp.danielberanek.cz/sitemap.xml">
 <link rel="ard" type="application/json" href="https://vocab.danielberanek.cz/.well-known/ard.json">
@@ -658,6 +667,28 @@ export default {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           "Cache-Control": "public, max-age=3600",
+          "X-Content-Type-Options": "nosniff",
+          "X-Robots-Tag": "noindex"
+        }
+      });
+    }
+
+    const binaryDocument = BINARY_DOCUMENTS[url.pathname];
+    if (binaryDocument) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return jsonResponse({ error: "method_not_allowed", detail: "Use GET or HEAD to retrieve this favicon." }, 405, {
+          Allow: "GET, HEAD",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+          "X-Robots-Tag": "noindex"
+        });
+      }
+      const binary = atob(binaryDocument.contentBase64);
+      const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+      return new Response(request.method === "HEAD" ? null : bytes, {
+        headers: {
+          "Content-Type": binaryDocument.contentType,
+          "Cache-Control": "public, max-age=86400",
           "X-Content-Type-Options": "nosniff",
           "X-Robots-Tag": "noindex"
         }
