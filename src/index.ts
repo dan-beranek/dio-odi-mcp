@@ -137,7 +137,7 @@ function createServer() {
     "get_mutation_guardrail_profile",
     {
       title: "Get mutation guardrail profile",
-      description: "Main Agentic ER use case. Returns the applicable DIO/ODI diagnostic dimensions, illustrative diagnostic-to-constraint mappings, evidence-promotion requirements, and Phase 1/Phase 2 commit-boundary checks for a proposed action class and mutation type. It does not evaluate evidence, instantiate domain policy, issue authorization, or return a commit verdict.",
+      description: "Use this as the composite entry point when planning or reviewing a specific Agentic Entity Resolution mutation (for example MERGE, SPLIT, or UNMERGE) and you need its relevant diagnostics, illustrative constraints, evidence-promotion requirements, and Phase 1/Phase 2 commit checks together. Supply the proposed actionClass and mutationType. Do not use it when you need only one contract, only the Reconstruction Failure taxonomy, or the Policy-as-Code integration mapping; use the corresponding dedicated tool for those narrower questions. This reference profile does not evaluate evidence, instantiate domain policy, authorize a mutation, or return a commit verdict.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
         actionClass: z.enum(ACTION_CLASSES).default("IRREVERSIBLE_WRITE"),
@@ -157,7 +157,7 @@ function createServer() {
     "get_reconstruction_failure_profile",
     {
       title: "Get Reconstruction Failure profile",
-      description: "Returns the non-exclusive four-domain Reconstruction Failure taxonomy and its eight failure modes, their diagnostic distinctions, and the paper's explicitly illustrative mappings where requested.",
+      description: "Use this tool to identify, define, or distinguish Reconstruction Failure domains and failure modes, or to retrieve their diagnostic boundaries and illustrative constraint mappings. It returns the non-exclusive four-domain taxonomy and its eight failure modes. Do not use it to plan a particular mutation or obtain evidence-promotion or commit-authorization requirements; use get_mutation_guardrail_profile for the composite Agentic ER workflow, get_evidence_promotion_contract for evidence eligibility, or get_commit_boundary_contract for commit phases.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
         domains: z.array(z.enum(DOMAIN_IDS)).max(4).optional(),
@@ -172,7 +172,7 @@ function createServer() {
     "get_evidence_promotion_contract",
     {
       title: "Get evidence promotion contract",
-      description: "Returns the distinction between quarantine admission, Planner-visible UNVERIFIED evidence, claim-specific P_auth eligibility, evidentiary roles, conflict outcomes, and the seven promotion requirements.",
+      description: "Use this tool when the question is specifically about the evidence lifecycle: quarantine admission, Planner-visible UNVERIFIED evidence, claim-specific P_auth eligibility, evidentiary roles, conflict outcomes, or the seven evidence-promotion requirements. It describes when evidence may become eligible to support a claim. Do not use it for the separate Phase 1/Phase 2 commit protocol; use get_commit_boundary_contract for that. For a complete mutation-specific view combining evidence and commit checks, use get_mutation_guardrail_profile.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({})
     },
@@ -183,7 +183,7 @@ function createServer() {
     "get_commit_boundary_contract",
     {
       title: "Get commit-boundary contract",
-      description: "Returns the abstract action-class, Phase 1 pre-execution authorization, Phase 2 post-execution validation, commit invariant, version binding, outcome precedence, and conditional assumptions from Constraining the Commit Boundary v2.",
+      description: "Use this tool when the question concerns the commit protocol itself: action classes, Phase 1 pre-execution authorization, Phase 2 post-execution validation, commit invariants, version binding, outcome precedence, or the contract's conditional assumptions. It explains the boundary around committing a change; it does not define the evidence-promotion lifecycle. For quarantine, P_auth eligibility, and promotion requirements use get_evidence_promotion_contract. For both evidence and commit checks in a proposed mutation use get_mutation_guardrail_profile.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
         phase: z.enum(["PHASE_1", "PHASE_2"]).optional(),
@@ -208,7 +208,7 @@ function createServer() {
     "get_concept",
     {
       title: "Get canonical concept",
-      description: "Returns the canonical URI, definition, scope note, and direct vocabulary relations for one concept in the current Reference Vocabulary snapshot.",
+      description: "Use this tool when you need the canonical identity and descriptive record of one vocabulary concept: URI, definition, scope note, and its embedded direct vocabulary relations. It is the default choice for questions such as “What does this concept mean?” or “What is its canonical URI?”. If you already know the concept and need only its broader, narrower, and related links as a relation-only result, use get_relations. The concept record already includes those direct relations.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({ identifier: z.string().min(1).max(240) })
     },
@@ -223,7 +223,7 @@ function createServer() {
     "get_relations",
     {
       title: "Get concept relations",
-      description: "Returns direct broader, narrower, and related links for a canonical DIO/ODI concept. This is not a SPARQL endpoint or a general graph query engine.",
+      description: "Use this tool only when the requested result is the relation set for a known canonical concept: its direct broader, narrower, and related links, without needing the concept's definition or scope note. For the canonical concept record together with those embedded direct relations, use get_concept instead. This returns direct vocabulary links only; it is not a SPARQL endpoint, transitive traversal, or general graph query engine.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({ identifier: z.string().min(1).max(240) })
     },
@@ -234,7 +234,7 @@ function createServer() {
     "get_application_mapping",
     {
       title: "Get DIO/ODI application mapping",
-      description: "Returns a bounded section of the derived Agentic ER commit-boundary architecture mapping or the Policy-as-Code mapping. Derived mappings are non-normative and keep their epistemic status explicit.",
+      description: "Use this tool to retrieve a selected section of the derived Agentic ER application architecture mapping (diagnostic-to-constraint, evidence, authorization, or boundary) or, when explicitly requested, the Policy-as-Code mapping. The mappings are derived and non-normative. For the dedicated OPA/Rego and Cedar integration obligations, prefer get_policy_as_code_mapping; for normative evidence or commit contracts use their dedicated contract tools. Do not treat either mapping as executable policy or runtime authorization.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
         mapping: z.enum(["agentic-er", "policy-as-code"]).default("agentic-er"),
@@ -248,7 +248,7 @@ function createServer() {
     "get_policy_as_code_mapping",
     {
       title: "Get Policy-as-Code mapping",
-      description: "Returns the 11 integration obligations mapped to OPA/Rego and Cedar, including the boundary between policy evaluation and application-level evidence, version, and write enforcement.",
+      description: "Use this tool when the task is specifically to map DIO/ODI integration obligations to Policy-as-Code implementations, particularly OPA/Rego or Cedar. It returns the 11 integration obligations and distinguishes policy evaluation from application-level evidence handling, version checks, and write enforcement. Do not use it for the broader Agentic ER architecture mapping (use get_application_mapping with mapping=agentic-er), or as executable policy, a policy decision point, or runtime authorization.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({})
     },
