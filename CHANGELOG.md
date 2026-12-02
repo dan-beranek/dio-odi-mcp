@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.5 — 2026-12-02
+
+- Add the MCP server homepage and scalable SVG symbol to the registry metadata.
+- Document every MCP tool input argument and the integration prompt arguments for clearer agent-side tool selection.
+
 ## Unreleased
 
 - Synchronize the bundled live SCF status metadata with the published feed: v0.1.14 / schema v0.2.1 / 63 events through 2026-11-25, while preserving the immutable v0.9.0 archive snapshot metadata.
