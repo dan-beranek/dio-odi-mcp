@@ -210,7 +210,7 @@ await check("service root is reachable", async () => {
   assert.match(html, /id="quick-start"/);
   assert.match(html, /get_mutation_guardrail_profile/);
   assert.match(html, /Live Semantic Change Feed/);
-  assert.match(html, /v0\.1\.4/);
+  assert.match(html, /v0\.1\.5/);
   const liveFeed = await fetchLiveScf();
   const expectedScfStatus = `${liveFeed.feed_version} · schema v${liveFeed.schema_version} · ${liveFeed.event_count} events through ${formatScfDate(scfCoverageThrough(liveFeed))}`;
   let statusHtml = html;
