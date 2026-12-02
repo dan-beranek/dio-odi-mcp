@@ -2,6 +2,7 @@ import packageJson from "../package.json";
 import { API_CATALOG, LLMS_TXT, ROBOTS_TXT, SITEMAP_XML } from "./discovery.mjs";
 import MCP_CONTRACT from "../schemas/mcp-contract.json";
 import PAGE_METADATA from "./page-metadata.json";
+import PRIVACY_PAGE_HTML from "./privacy.html";
 import { McpServer } from "@modelcontextprotocol/server";
 import { limitRequestBody } from "./body-limit.mjs";
 import { createMcpHandler } from "agents/mcp/server";
@@ -559,7 +560,7 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 </main>
 <footer class="site-footer">
 <p>Daniel Beránek · <a href="https://orcid.org/0009-0004-0050-0264">ORCID 0009-0004-0050-0264</a> · <a href="https://danielberanek.cz/manifest-dio/">DIO/ODI Hub</a></p>
-<p><a href="/llms.txt">LLM-readable overview</a> · <a href="/.well-known/api-catalog">API Catalog</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Crawler rules</a></p>
+<p><a href="/privacy/">Privacy Policy</a> · <a href="/llms.txt">LLM-readable overview</a> · <a href="/.well-known/api-catalog">API Catalog</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Crawler rules</a></p>
 <p><a href="https://github.com/dan-beranek/dio-odi-mcp">Source repository</a> · <a href="/healthz">Health status</a> · <a href="https://vocab.danielberanek.cz/">DIO/ODI Reference Model</a></p>
 <p>Software implementation: MIT · Embedded DIO/ODI reference content: CC BY 4.0</p>
 </footer>
@@ -615,6 +616,30 @@ export default {
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "public, max-age=300",
           Link: '<https://mcp.danielberanek.cz/.well-known/api-catalog>; rel="api-catalog"'
+        }
+      });
+    }
+
+    if ((url.pathname === "/privacy" || url.pathname === "/privacy/") && (request.method === "GET" || request.method === "HEAD")) {
+      return new Response(request.method === "HEAD" ? null : PRIVACY_PAGE_HTML, {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "strict-origin-when-cross-origin",
+          Link: '<https://mcp.danielberanek.cz/privacy/>; rel="canonical"'
+        }
+      });
+    }
+
+    if ((url.pathname === "/privacy" || url.pathname === "/privacy/") && request.method !== "GET" && request.method !== "HEAD") {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Allow": "GET, HEAD",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff"
         }
       });
     }
