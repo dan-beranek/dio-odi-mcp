@@ -1,5 +1,7 @@
 # DIO/ODI MCP
 
+[![MCP Badge](https://lobehub.com/badge/mcp/dan-beranek-dio-odi-mcp)](https://lobehub.com/mcp/dan-beranek-dio-odi-mcp)
+
 A public, read-only Model Context Protocol server for the DIO/ODI Reference Model and its derived Agentic Entity Resolution commit-boundary mappings.
 
 **Primary use case:** an Agentic ER application asks for a mutation-specific DIO/ODI diagnostic profile, retrieves the relevant illustrative constraint mappings, and uses them as inputs to its own domain policy and local Supervisor implementation.
