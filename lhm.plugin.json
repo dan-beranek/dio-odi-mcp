@@ -1,0 +1,9 @@
+{
+  "identifier": "dan-beranek-dio-odi-mcp",
+  "name": "DIO/ODI MCP",
+  "version": "0.1.4",
+  "description": "Read-only MCP server exposing the DIO/ODI Reference Model, canonical vocabulary, and Agentic Entity Resolution guardrail mappings over Streamable HTTP.",
+  "homepage": "https://mcp.danielberanek.cz/",
+  "repository": "https://github.com/dan-beranek/dio-odi-mcp",
+  "cloudEndpoint": "https://mcp.danielberanek.cz/mcp"
+}
