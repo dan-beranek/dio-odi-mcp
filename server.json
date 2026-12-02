@@ -7,11 +7,21 @@
     "url": "https://github.com/dan-beranek/dio-odi-mcp",
     "source": "github"
   },
-  "version": "0.1.4",
+  "version": "0.1.5",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mcp.danielberanek.cz/mcp"
+    }
+  ],
+  "websiteUrl": "https://mcp.danielberanek.cz/",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/dan-beranek/dio-odi-mcp/main/assets/brand/symbol.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
     }
   ]
 }

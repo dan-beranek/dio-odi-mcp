@@ -140,14 +140,14 @@ function createServer() {
       description: "Use this as the composite entry point when planning or reviewing a specific Agentic Entity Resolution mutation (for example MERGE, SPLIT, or UNMERGE) and you need its relevant diagnostics, illustrative constraints, evidence-promotion requirements, and Phase 1/Phase 2 commit checks together. Supply the proposed actionClass and mutationType. Do not use it when you need only one contract, only the Reconstruction Failure taxonomy, or the Policy-as-Code integration mapping; use the corresponding dedicated tool for those narrower questions. This reference profile does not evaluate evidence, instantiate domain policy, authorize a mutation, or return a commit verdict.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
-        actionClass: z.enum(ACTION_CLASSES).default("IRREVERSIBLE_WRITE"),
-        mutationType: z.enum(MUTATION_TYPES).default("MERGE"),
-        entityClass: z.string().max(160).optional(),
-        observationDomain: z.string().max(160).optional(),
-        temporalScope: z.string().max(160).optional(),
-        domainPolicyVersion: z.string().max(120).optional(),
-        failureModes: z.array(z.enum(FAILURE_MODE_IDS)).max(8).optional(),
-        include: z.array(z.enum(["evidence_requirements", "commit_checks"])).max(2).optional()
+        actionClass: z.enum(ACTION_CLASSES).default("IRREVERSIBLE_WRITE").describe("Action class for the proposed operation. Selects the lifecycle and commit-boundary checks included in the profile."),
+        mutationType: z.enum(MUTATION_TYPES).default("MERGE").describe("Type of entity-resolution mutation being planned or reviewed: MERGE, SPLIT, UNMERGE, or OTHER."),
+        entityClass: z.string().max(160).optional().describe("Optional short label for the kind of entity being resolved (for example Person or Organization); contextual only, not evaluated as evidence."),
+        observationDomain: z.string().max(160).optional().describe("Optional short label for the source or domain in which the entity observation originated; contextual only."),
+        temporalScope: z.string().max(160).optional().describe("Optional description or identifier for the time interval or temporal context relevant to the proposed mutation."),
+        domainPolicyVersion: z.string().max(120).optional().describe("Optional version identifier for the integrating application’s domain policy; included for context and version binding, not validated by this reference service."),
+        failureModes: z.array(z.enum(FAILURE_MODE_IDS)).max(8).optional().describe("Optional set of Reconstruction Failure mode identifiers to focus the mutation diagnostics and constraints on."),
+        include: z.array(z.enum(["evidence_requirements", "commit_checks"])).max(2).optional().describe("Select which optional profile sections to include: evidence-promotion requirements, commit checks, or both.")
       })
     },
     async (input) => jsonResult(buildMutationGuardrailProfile(input))
@@ -160,9 +160,9 @@ function createServer() {
       description: "Use this tool to identify, define, or distinguish Reconstruction Failure domains and failure modes, or to retrieve their diagnostic boundaries and illustrative constraint mappings. It returns the non-exclusive four-domain taxonomy and its eight failure modes. Do not use it to plan a particular mutation or obtain evidence-promotion or commit-authorization requirements; use get_mutation_guardrail_profile for the composite Agentic ER workflow, get_evidence_promotion_contract for evidence eligibility, or get_commit_boundary_contract for commit phases.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
-        domains: z.array(z.enum(DOMAIN_IDS)).max(4).optional(),
-        failureModes: z.array(z.enum(FAILURE_MODE_IDS)).max(8).optional(),
-        include: z.array(z.enum(["definitions", "diagnostic_boundaries", "constraint_mappings", "source_provenance"])).max(4).default(["definitions", "diagnostic_boundaries", "constraint_mappings", "source_provenance"])
+        domains: z.array(z.enum(DOMAIN_IDS)).max(4).optional().describe("Optional subset of Reconstruction Failure domains to return; omit to include all four domains."),
+        failureModes: z.array(z.enum(FAILURE_MODE_IDS)).max(8).optional().describe("Optional subset of failure mode identifiers to return; omit to include all eight taxonomy entries."),
+        include: z.array(z.enum(["definitions", "diagnostic_boundaries", "constraint_mappings", "source_provenance"])).max(4).default(["definitions", "diagnostic_boundaries", "constraint_mappings", "source_provenance"]).describe("Response sections to include: definitions, diagnostic boundaries, constraint mappings, and/or source provenance. Defaults to all four sections.")
       })
     },
     async (input) => jsonResult(getReconstructionFailureProfile(input))
@@ -186,8 +186,8 @@ function createServer() {
       description: "Use this tool when the question concerns the commit protocol itself: action classes, Phase 1 pre-execution authorization, Phase 2 post-execution validation, commit invariants, version binding, outcome precedence, or the contract's conditional assumptions. It explains the boundary around committing a change; it does not define the evidence-promotion lifecycle. For quarantine, P_auth eligibility, and promotion requirements use get_evidence_promotion_contract. For both evidence and commit checks in a proposed mutation use get_mutation_guardrail_profile.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
-        phase: z.enum(["PHASE_1", "PHASE_2"]).optional(),
-        actionClass: z.enum(ACTION_CLASSES).optional()
+        phase: z.enum(["PHASE_1", "PHASE_2"]).optional().describe("Optional commit phase selector: PHASE_1 for pre-execution authorization requirements or PHASE_2 for post-execution validation requirements."),
+        actionClass: z.enum(ACTION_CLASSES).optional().describe("Optional action class used to narrow the returned commit-boundary rules.")
       })
     },
     async (input) => jsonResult(getCommitBoundaryContract(input))
@@ -199,7 +199,7 @@ function createServer() {
       title: "Search DIO/ODI concepts",
       description: "Searches the versioned 40-concept canonical DIO/ODI Reference Vocabulary snapshot by preferred label, alternate label, URI fragment, definition, or scope note.",
       annotations: READ_ONLY_ANNOTATIONS,
-      inputSchema: z.object({ query: z.string().min(1).max(180), limit: z.number().int().min(1).max(30).default(10) })
+      inputSchema: z.object({ query: z.string().min(1).max(180).describe("Search string matched against preferred labels, alternate labels, URI fragments, definitions, and scope notes."), limit: z.number().int().min(1).max(30).default(10).describe("Maximum number of matching concepts to return (1–30); defaults to 10.") })
     },
     async ({ query, limit }) => jsonResult({ concepts: searchConcepts(query, limit), vocabularyVersion: REFERENCE_STATUS.referenceVocabulary.version })
   );
@@ -210,7 +210,7 @@ function createServer() {
       title: "Get canonical concept",
       description: "Use this tool when you need the canonical identity and descriptive record of one vocabulary concept: URI, definition, scope note, and its embedded direct vocabulary relations. It is the default choice for questions such as “What does this concept mean?” or “What is its canonical URI?”. If you already know the concept and need only its broader, narrower, and related links as a relation-only result, use get_relations. The concept record already includes those direct relations.",
       annotations: READ_ONLY_ANNOTATIONS,
-      inputSchema: z.object({ identifier: z.string().min(1).max(240) })
+      inputSchema: z.object({ identifier: z.string().min(1).max(240).describe("Canonical concept URI, preferred label, or alternate label used to resolve the requested vocabulary concept.") })
     },
     async ({ identifier }) => {
       const concept = findConcept(identifier);
@@ -225,7 +225,7 @@ function createServer() {
       title: "Get concept relations",
       description: "Use this tool only when the requested result is the relation set for a known canonical concept: its direct broader, narrower, and related links, without needing the concept's definition or scope note. For the canonical concept record together with those embedded direct relations, use get_concept instead. This returns direct vocabulary links only; it is not a SPARQL endpoint, transitive traversal, or general graph query engine.",
       annotations: READ_ONLY_ANNOTATIONS,
-      inputSchema: z.object({ identifier: z.string().min(1).max(240) })
+      inputSchema: z.object({ identifier: z.string().min(1).max(240).describe("Canonical concept URI, preferred label, or alternate label used to resolve the requested vocabulary concept.") })
     },
     async ({ identifier }) => jsonResult(getRelations(identifier) ?? { found: false, identifier })
   );
@@ -237,8 +237,8 @@ function createServer() {
       description: "Use this tool to retrieve a selected section of the derived Agentic ER application architecture mapping (diagnostic-to-constraint, evidence, authorization, or boundary) or, when explicitly requested, the Policy-as-Code mapping. The mappings are derived and non-normative. For the dedicated OPA/Rego and Cedar integration obligations, prefer get_policy_as_code_mapping; for normative evidence or commit contracts use their dedicated contract tools. Do not treat either mapping as executable policy or runtime authorization.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
-        mapping: z.enum(["agentic-er", "policy-as-code"]).default("agentic-er"),
-        section: z.enum(["all", "overview", "diagnostic-to-constraint", "evidence", "authorization", "boundary"]).default("all")
+        mapping: z.enum(["agentic-er", "policy-as-code"]).default("agentic-er").describe("Select the derived mapping: agentic-er for the broader Agentic ER architecture or policy-as-code for the Policy-as-Code integration mapping."),
+        section: z.enum(["all", "overview", "diagnostic-to-constraint", "evidence", "authorization", "boundary"]).default("all").describe("Select a section of the chosen mapping; use all to return the complete mapping.")
       })
     },
     async (input) => jsonResult(getApplicationMapping(input))
@@ -283,12 +283,12 @@ function createServer() {
       title: "Plan a mutation guardrail integration",
       description: "Builds an integration-planning prompt using the DIO/ODI commit-boundary contract. It explicitly separates reference mappings from executable policy and runtime authorization.",
       argsSchema: z.object({
-        actionClass: z.enum(ACTION_CLASSES).default("IRREVERSIBLE_WRITE"),
-        mutationType: z.enum(MUTATION_TYPES).default("MERGE"),
-        entityClass: z.string().max(160).optional(),
-        observationDomain: z.string().max(160).optional(),
-        temporalScope: z.string().max(160).optional(),
-        domainPolicyVersion: z.string().max(120).optional()
+        actionClass: z.enum(ACTION_CLASSES).default("IRREVERSIBLE_WRITE").describe("Action class for the proposed operation. Selects the lifecycle and commit-boundary checks included in the profile."),
+        mutationType: z.enum(MUTATION_TYPES).default("MERGE").describe("Type of entity-resolution mutation being planned or reviewed: MERGE, SPLIT, UNMERGE, or OTHER."),
+        entityClass: z.string().max(160).optional().describe("Optional short label for the kind of entity being resolved (for example Person or Organization); contextual only, not evaluated as evidence."),
+        observationDomain: z.string().max(160).optional().describe("Optional short label for the source or domain in which the entity observation originated; contextual only."),
+        temporalScope: z.string().max(160).optional().describe("Optional description or identifier for the time interval or temporal context relevant to the proposed mutation."),
+        domainPolicyVersion: z.string().max(120).optional().describe("Optional version identifier for the integrating application’s domain policy; included for context and version binding, not validated by this reference service.")
       })
     },
     ({ actionClass, mutationType, entityClass, observationDomain, temporalScope, domainPolicyVersion }) => ({
