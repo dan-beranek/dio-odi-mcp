@@ -1,6 +1,6 @@
 {
   "name": "dio-odi-mcp",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "description": "Read-only MCP server exposing the DIO/ODI Reference Model and derived Agentic ER guardrail mappings.",
