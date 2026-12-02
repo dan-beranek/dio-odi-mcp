@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dan-beranek/dio-odi-mcp",
+  "title": "DIO/ODI MCP",
+  "description": "Read-only DIO/ODI reference data and Agentic ER guardrail mappings over Streamable HTTP.",
+  "repository": {
+    "url": "https://github.com/dan-beranek/dio-odi-mcp",
+    "source": "github"
+  },
+  "version": "0.1.4",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.danielberanek.cz/mcp"
+    }
+  ]
+}
