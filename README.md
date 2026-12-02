@@ -2,6 +2,7 @@
 
 [![MCP Badge](https://lobehub.com/badge/mcp/dan-beranek-dio-odi-mcp)](https://lobehub.com/mcp/dan-beranek-dio-odi-mcp)
 [![DIO/ODI MCP MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp/badges/card.svg)](https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp)
+[![mcptry](https://mcptry.com/badge/io.github.dan-beranek/dio-odi-mcp)](https://mcptry.com/servers/io.github.dan-beranek/dio-odi-mcp)
 
 A public, read-only Model Context Protocol server for the DIO/ODI Reference Model and its derived Agentic Entity Resolution commit-boundary mappings.
 
