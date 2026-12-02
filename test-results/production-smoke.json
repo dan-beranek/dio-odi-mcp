@@ -1,0 +1,325 @@
+{
+  "generatedAt": "2026-11-11T16:11:50.366Z",
+  "baseUrl": "https://mcp.danielberanek.cz",
+  "protocolVersion": "2026-07-28",
+  "summary": {
+    "total": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "rpcLatencyMs": {
+    "samples": 25,
+    "median": 39.9,
+    "p95": 79.6,
+    "maximum": 102.3
+  },
+  "checks": [
+    {
+      "name": "service root is reachable",
+      "status": "PASS",
+      "durationMs": 335.1
+    },
+    {
+      "name": "health endpoint reports expected service and versions",
+      "status": "PASS",
+      "durationMs": 49.3
+    },
+    {
+      "name": "MCP server discovery advertises protocol and identity",
+      "status": "PASS",
+      "durationMs": 81.3
+    },
+    {
+      "name": "tools/list publishes the ten expected read-only tools",
+      "status": "PASS",
+      "durationMs": 66.7
+    },
+    {
+      "name": "resources/list publishes the seven expected resources",
+      "status": "PASS",
+      "durationMs": 41.6
+    },
+    {
+      "name": "prompts/list publishes the integration-planning prompt",
+      "status": "PASS",
+      "durationMs": 46.1
+    },
+    {
+      "name": "resources/read: dio-odi://reference/status",
+      "status": "PASS",
+      "durationMs": 58.9
+    },
+    {
+      "name": "resources/read: dio-odi://reference/vocabulary",
+      "status": "PASS",
+      "durationMs": 61.5
+    },
+    {
+      "name": "resources/read: dio-odi://diagnostics/reconstruction-failure-taxonomy",
+      "status": "PASS",
+      "durationMs": 70.3
+    },
+    {
+      "name": "resources/read: dio-odi://contracts/evidence-promotion",
+      "status": "PASS",
+      "durationMs": 37.1
+    },
+    {
+      "name": "resources/read: dio-odi://contracts/commit-boundary",
+      "status": "PASS",
+      "durationMs": 57.3
+    },
+    {
+      "name": "resources/read: dio-odi://mappings/agentic-er",
+      "status": "PASS",
+      "durationMs": 37.9
+    },
+    {
+      "name": "resources/read: dio-odi://mappings/policy-as-code",
+      "status": "PASS",
+      "durationMs": 38.3
+    },
+    {
+      "name": "prompts/get returns an integration-planning message",
+      "status": "PASS",
+      "durationMs": 32.4
+    },
+    {
+      "name": "tools/call: get_mutation_guardrail_profile",
+      "status": "PASS",
+      "durationMs": 77.1
+    },
+    {
+      "name": "tools/call: get_reconstruction_failure_profile",
+      "status": "PASS",
+      "durationMs": 35.7
+    },
+    {
+      "name": "tools/call: get_evidence_promotion_contract",
+      "status": "PASS",
+      "durationMs": 37.6
+    },
+    {
+      "name": "tools/call: get_commit_boundary_contract",
+      "status": "PASS",
+      "durationMs": 51.5
+    },
+    {
+      "name": "tools/call: search_concepts",
+      "status": "PASS",
+      "durationMs": 33.5
+    },
+    {
+      "name": "tools/call: get_concept",
+      "status": "PASS",
+      "durationMs": 36.2
+    },
+    {
+      "name": "tools/call: get_relations",
+      "status": "PASS",
+      "durationMs": 38.4
+    },
+    {
+      "name": "tools/call: get_application_mapping",
+      "status": "PASS",
+      "durationMs": 36.7
+    },
+    {
+      "name": "tools/call: get_policy_as_code_mapping",
+      "status": "PASS",
+      "durationMs": 36.5
+    },
+    {
+      "name": "tools/call: get_reference_status",
+      "status": "PASS",
+      "durationMs": 40.6
+    },
+    {
+      "name": "GET /mcp is rejected with HTTP 405",
+      "status": "PASS",
+      "durationMs": 27.8
+    },
+    {
+      "name": "unknown service path returns HTTP 404",
+      "status": "PASS",
+      "durationMs": 290.2
+    },
+    {
+      "name": "allowed CORS preflight is accepted",
+      "status": "PASS",
+      "durationMs": 27.9
+    },
+    {
+      "name": "disallowed Origin is rejected with HTTP 403",
+      "status": "PASS",
+      "durationMs": 65.7
+    },
+    {
+      "name": "missing Mcp-Name is rejected for a named tool call",
+      "status": "PASS",
+      "durationMs": 52.8
+    },
+    {
+      "name": "Mcp-Method mismatch is rejected",
+      "status": "PASS",
+      "durationMs": 102.7
+    },
+    {
+      "name": "unsupported protocol version is rejected explicitly",
+      "status": "PASS",
+      "durationMs": 29.5
+    }
+  ],
+  "requests": [
+    {
+      "method": "server/discover",
+      "name": null,
+      "status": 200,
+      "elapsedMs": 79.6
+    },
+    {
+      "method": "tools/list",
+      "name": null,
+      "status": 200,
+      "elapsedMs": 64.1
+    },
+    {
+      "method": "resources/list",
+      "name": null,
+      "status": 200,
+      "elapsedMs": 39.9
+    },
+    {
+      "method": "prompts/list",
+      "name": null,
+      "status": 200,
+      "elapsedMs": 45.1
+    },
+    {
+      "method": "resources/read",
+      "name": "dio-odi://reference/status",
+      "status": 200,
+      "elapsedMs": 57.8
+    },
+    {
+      "method": "resources/read",
+      "name": "dio-odi://reference/vocabulary",
+      "status": 200,
+      "elapsedMs": 59.4
+    },
+    {
+      "method": "resources/read",
+      "name": "dio-odi://diagnostics/reconstruction-failure-taxonomy",
+      "status": 200,
+      "elapsedMs": 68.8
+    },
+    {
+      "method": "resources/read",
+      "name": "dio-odi://contracts/evidence-promotion",
+      "status": 200,
+      "elapsedMs": 36
+    },
+    {
+      "method": "resources/read",
+      "name": "dio-odi://contracts/commit-boundary",
+      "status": 200,
+      "elapsedMs": 56.3
+    },
+    {
+      "method": "resources/read",
+      "name": "dio-odi://mappings/agentic-er",
+      "status": 200,
+      "elapsedMs": 37.2
+    },
+    {
+      "method": "resources/read",
+      "name": "dio-odi://mappings/policy-as-code",
+      "status": 200,
+      "elapsedMs": 37.4
+    },
+    {
+      "method": "prompts/get",
+      "name": "plan_mutation_guardrail_integration",
+      "status": 200,
+      "elapsedMs": 31.6
+    },
+    {
+      "method": "tools/call",
+      "name": "get_mutation_guardrail_profile",
+      "status": 200,
+      "elapsedMs": 74.7
+    },
+    {
+      "method": "tools/call",
+      "name": "get_reconstruction_failure_profile",
+      "status": 200,
+      "elapsedMs": 34.4
+    },
+    {
+      "method": "tools/call",
+      "name": "get_evidence_promotion_contract",
+      "status": 200,
+      "elapsedMs": 36.9
+    },
+    {
+      "method": "tools/call",
+      "name": "get_commit_boundary_contract",
+      "status": 200,
+      "elapsedMs": 50.5
+    },
+    {
+      "method": "tools/call",
+      "name": "search_concepts",
+      "status": 200,
+      "elapsedMs": 32.7
+    },
+    {
+      "method": "tools/call",
+      "name": "get_concept",
+      "status": 200,
+      "elapsedMs": 35.5
+    },
+    {
+      "method": "tools/call",
+      "name": "get_relations",
+      "status": 200,
+      "elapsedMs": 37.3
+    },
+    {
+      "method": "tools/call",
+      "name": "get_application_mapping",
+      "status": 200,
+      "elapsedMs": 35.3
+    },
+    {
+      "method": "tools/call",
+      "name": "get_policy_as_code_mapping",
+      "status": 200,
+      "elapsedMs": 34.8
+    },
+    {
+      "method": "tools/call",
+      "name": "get_reference_status",
+      "status": 200,
+      "elapsedMs": 39.9
+    },
+    {
+      "method": "tools/call",
+      "name": null,
+      "status": 400,
+      "elapsedMs": 52.3
+    },
+    {
+      "method": "tools/list",
+      "name": null,
+      "status": 400,
+      "elapsedMs": 102.3
+    },
+    {
+      "method": "server/discover",
+      "name": null,
+      "status": 400,
+      "elapsedMs": 29.2
+    }
+  ]
+}
