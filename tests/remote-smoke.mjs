@@ -226,7 +226,7 @@ await check("service root is reachable", async () => {
   assert.ok(html.includes('rel="api-catalog"') && html.includes("https://mcp.danielberanek.cz/.well-known/api-catalog"));
   assert.match(response.headers.get("link") ?? "", /rel="?api-catalog"?/i);
   assert.match(html, /href="https:\/\/mcp\.danielberanek\.cz\/llms\.txt"/);
-  assert.match(html, /href="\\/privacy\\/"/);
+  assert.match(html, /href="\/privacy\/"/);
   assert.ok(html.includes('rel="ard"') && html.includes("https://vocab.danielberanek.cz/.well-known/ard.json"));
   assert.ok(html.includes('rel="ai-catalog"') && html.includes("https://vocab.danielberanek.cz/.well-known/ai-catalog.json"));
 });
