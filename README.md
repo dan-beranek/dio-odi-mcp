@@ -3,6 +3,8 @@
 [![MCP Badge](https://lobehub.com/badge/mcp/dan-beranek-dio-odi-mcp)](https://lobehub.com/mcp/dan-beranek-dio-odi-mcp)
 [![DIO/ODI MCP MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp/badges/card.svg)](https://glama.ai/mcp/servers/dan-beranek/dio-odi-mcp)
 [![mcptry](https://mcptry.com/badge/io.github.dan-beranek/dio-odi-mcp)](https://mcptry.com/servers/io.github.dan-beranek/dio-odi-mcp)
+[![DIO/ODI MCP connector on Glama](https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp)
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=DIO%2FODI%20MCP&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.danielberanek.cz%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
 A public, read-only Model Context Protocol server for the DIO/ODI Reference Model and its derived Agentic Entity Resolution commit-boundary mappings.
 
@@ -24,6 +26,11 @@ A public, read-only Model Context Protocol server for the DIO/ODI Reference Mode
 ## Related published planning product
 
 [Agentic Entity Resolution Guardrail Planner](https://apps.danielberanek.cz/agentic-entity-resolution-guardrail-planner/) is a separate design-time Agent Skill for preparing reviewable engineering plans for identity-changing operations ([Agensi distribution](https://www.agensi.io/r/DANIELBERANEK?to=/skills/agentic-entity-resolution-guardrail-planner)). In reference-backed mode, the product can use this public read-only MCP as an optional source of canonical concepts and mutation-specific guardrail profiles. The Skill does not execute mutations or authorize production writes, and this MCP does not receive customer records or perform application-side authorization.
+
+## Service, privacy and support
+
+- Privacy Policy: https://mcp.danielberanek.cz/privacy/
+- Support: [dan@danielberanek.cz](mailto:dan@danielberanek.cz)
 
 ## What it does
 
