@@ -559,7 +559,7 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 </section>
 </main>
 <footer class="site-footer">
-<p>Daniel Beránek · <a href="https://orcid.org/0009-0004-0050-0264">ORCID 0009-0004-0050-0264</a> · <a href="https://danielberanek.cz/manifest-dio/">DIO/ODI Hub</a></p>
+<p>Daniel Beránek · <a href="https://orcid.org/0009-0004-0050-0264">ORCID 0009-0004-0050-0264</a> · <a href="https://danielberanek.cz/manifest-dio/">DIO/ODI Hub</a> · <a href="https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp">Glama MCP Connector</a></p>
 <p><a href="/privacy/">Privacy Policy</a> · <a href="/llms.txt">LLM-readable overview</a> · <a href="/.well-known/api-catalog">API Catalog</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Crawler rules</a></p>
 <p><a href="https://github.com/dan-beranek/dio-odi-mcp">Source repository</a> · <a href="/healthz">Health status</a> · <a href="https://vocab.danielberanek.cz/">DIO/ODI Reference Model</a></p>
 <p>Software implementation: MIT · Embedded DIO/ODI reference content: CC BY 4.0</p>
