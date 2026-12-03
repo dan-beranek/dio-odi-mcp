@@ -1,0 +1,445 @@
+{
+    "cloudEndpoint":  "https://mcp.danielberanek.cz/mcp",
+    "description":  "Read-only MCP server exposing the DIO/ODI Reference Model and derived Agentic ER guardrail mappings.",
+    "identifier":  "dan-beranek-dio-odi-mcp",
+    "name":  "cz.danielberanek/dio-odi-mcp",
+    "prompts":  [
+                    {
+                        "name":  "plan_mutation_guardrail_integration",
+                        "title":  "Plan a mutation guardrail integration",
+                        "description":  "Builds an integration-planning prompt using the DIO/ODI commit-boundary contract. It explicitly separates reference mappings from executable policy and runtime authorization.",
+                        "arguments":  [
+                                          {
+                                              "name":  "actionClass",
+                                              "required":  false
+                                          },
+                                          {
+                                              "name":  "mutationType",
+                                              "required":  false
+                                          },
+                                          {
+                                              "name":  "entityClass",
+                                              "required":  false
+                                          },
+                                          {
+                                              "name":  "observationDomain",
+                                              "required":  false
+                                          },
+                                          {
+                                              "name":  "temporalScope",
+                                              "required":  false
+                                          },
+                                          {
+                                              "name":  "domainPolicyVersion",
+                                              "required":  false
+                                          }
+                                      ]
+                    }
+                ],
+    "resources":  [
+                      {
+                          "name":  "DIO/ODI reference status",
+                          "title":  "DIO/ODI reference status",
+                          "uri":  "dio-odi://reference/status",
+                          "description":  "Versioned read-only DIO/ODI resource: DIO/ODI reference status.",
+                          "mimeType":  "application/json"
+                      },
+                      {
+                          "name":  "DIO/ODI concept index",
+                          "title":  "DIO/ODI concept index",
+                          "uri":  "dio-odi://reference/vocabulary",
+                          "description":  "Versioned read-only DIO/ODI resource: DIO/ODI concept index.",
+                          "mimeType":  "application/json"
+                      },
+                      {
+                          "name":  "Reconstruction Failure taxonomy",
+                          "title":  "Reconstruction Failure taxonomy",
+                          "uri":  "dio-odi://diagnostics/reconstruction-failure-taxonomy",
+                          "description":  "Versioned read-only DIO/ODI resource: Reconstruction Failure taxonomy.",
+                          "mimeType":  "application/json"
+                      },
+                      {
+                          "name":  "Evidence admission and promotion contract",
+                          "title":  "Evidence admission and promotion contract",
+                          "uri":  "dio-odi://contracts/evidence-promotion",
+                          "description":  "Versioned read-only DIO/ODI resource: Evidence admission and promotion contract.",
+                          "mimeType":  "application/json"
+                      },
+                      {
+                          "name":  "Commit-boundary contract",
+                          "title":  "Commit-boundary contract",
+                          "uri":  "dio-odi://contracts/commit-boundary",
+                          "description":  "Versioned read-only DIO/ODI resource: Commit-boundary contract.",
+                          "mimeType":  "application/json"
+                      },
+                      {
+                          "name":  "Agentic ER architecture mapping",
+                          "title":  "Agentic ER architecture mapping",
+                          "uri":  "dio-odi://mappings/agentic-er",
+                          "description":  "Versioned read-only DIO/ODI resource: Agentic ER architecture mapping.",
+                          "mimeType":  "application/json"
+                      },
+                      {
+                          "name":  "Policy-as-Code mapping",
+                          "title":  "Policy-as-Code mapping",
+                          "uri":  "dio-odi://mappings/policy-as-code",
+                          "description":  "Versioned read-only DIO/ODI resource: Policy-as-Code mapping.",
+                          "mimeType":  "application/json"
+                      }
+                  ],
+    "tools":  [
+                  {
+                      "name":  "get_mutation_guardrail_profile",
+                      "title":  "Get mutation guardrail profile",
+                      "description":  "Main Agentic ER use case. Returns the applicable DIO/ODI diagnostic dimensions, illustrative diagnostic-to-constraint mappings, evidence-promotion requirements, and Phase 1/Phase 2 commit-boundary checks for a proposed action class and mutation type. It does not evaluate evidence, instantiate domain policy, issue authorization, or return a commit verdict.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "actionClass":  {
+                                                                                 "default":  "IRREVERSIBLE_WRITE",
+                                                                                 "type":  "string",
+                                                                                 "enum":  [
+                                                                                              "READ",
+                                                                                              "STAGE_LOCAL",
+                                                                                              "REVERSIBLE_WRITE",
+                                                                                              "IRREVERSIBLE_WRITE"
+                                                                                          ]
+                                                                             },
+                                                             "mutationType":  {
+                                                                                  "default":  "MERGE",
+                                                                                  "type":  "string",
+                                                                                  "enum":  [
+                                                                                               "MERGE",
+                                                                                               "SPLIT",
+                                                                                               "UNMERGE",
+                                                                                               "OTHER"
+                                                                                           ]
+                                                                              },
+                                                             "entityClass":  {
+                                                                                 "type":  "string",
+                                                                                 "maxLength":  160
+                                                                             },
+                                                             "observationDomain":  {
+                                                                                       "type":  "string",
+                                                                                       "maxLength":  160
+                                                                                   },
+                                                             "temporalScope":  {
+                                                                                   "type":  "string",
+                                                                                   "maxLength":  160
+                                                                               },
+                                                             "domainPolicyVersion":  {
+                                                                                         "type":  "string",
+                                                                                         "maxLength":  120
+                                                                                     },
+                                                             "failureModes":  {
+                                                                                  "maxItems":  8,
+                                                                                  "type":  "array",
+                                                                                  "items":  {
+                                                                                                "type":  "string",
+                                                                                                "enum":  [
+                                                                                                             "EntitySubstitution",
+                                                                                                             "MergeFailure",
+                                                                                                             "SplitFailure",
+                                                                                                             "EntityOmission",
+                                                                                                             "SemanticFragmentation",
+                                                                                                             "TemporalDiscontinuity",
+                                                                                                             "TemporalMisalignment",
+                                                                                                             "ContextualDisplacement"
+                                                                                                         ]
+                                                                                            }
+                                                                              },
+                                                             "include":  {
+                                                                             "maxItems":  2,
+                                                                             "type":  "array",
+                                                                             "items":  {
+                                                                                           "type":  "string",
+                                                                                           "enum":  [
+                                                                                                        "evidence_requirements",
+                                                                                                        "commit_checks"
+                                                                                                    ]
+                                                                                       }
+                                                                         }
+                                                         },
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_reconstruction_failure_profile",
+                      "title":  "Get Reconstruction Failure profile",
+                      "description":  "Returns the non-exclusive four-domain Reconstruction Failure taxonomy and its eight failure modes, their diagnostic distinctions, and the paper\u0027s explicitly illustrative mappings where requested.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "domains":  {
+                                                                             "maxItems":  4,
+                                                                             "type":  "array",
+                                                                             "items":  {
+                                                                                           "type":  "string",
+                                                                                           "enum":  [
+                                                                                                        "RRF",
+                                                                                                        "SCF",
+                                                                                                        "TRF",
+                                                                                                        "CAF"
+                                                                                                    ]
+                                                                                       }
+                                                                         },
+                                                             "failureModes":  {
+                                                                                  "maxItems":  8,
+                                                                                  "type":  "array",
+                                                                                  "items":  {
+                                                                                                "type":  "string",
+                                                                                                "enum":  [
+                                                                                                             "EntitySubstitution",
+                                                                                                             "MergeFailure",
+                                                                                                             "SplitFailure",
+                                                                                                             "EntityOmission",
+                                                                                                             "SemanticFragmentation",
+                                                                                                             "TemporalDiscontinuity",
+                                                                                                             "TemporalMisalignment",
+                                                                                                             "ContextualDisplacement"
+                                                                                                         ]
+                                                                                            }
+                                                                              },
+                                                             "include":  {
+                                                                             "default":  [
+                                                                                             "definitions",
+                                                                                             "diagnostic_boundaries",
+                                                                                             "constraint_mappings",
+                                                                                             "source_provenance"
+                                                                                         ],
+                                                                             "maxItems":  4,
+                                                                             "type":  "array",
+                                                                             "items":  {
+                                                                                           "type":  "string",
+                                                                                           "enum":  [
+                                                                                                        "definitions",
+                                                                                                        "diagnostic_boundaries",
+                                                                                                        "constraint_mappings",
+                                                                                                        "source_provenance"
+                                                                                                    ]
+                                                                                       }
+                                                                         }
+                                                         },
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_evidence_promotion_contract",
+                      "title":  "Get evidence promotion contract",
+                      "description":  "Returns the distinction between quarantine admission, Planner-visible UNVERIFIED evidence, claim-specific P_auth eligibility, evidentiary roles, conflict outcomes, and the seven promotion requirements.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+
+                                                         },
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_commit_boundary_contract",
+                      "title":  "Get commit-boundary contract",
+                      "description":  "Returns the abstract action-class, Phase 1 pre-execution authorization, Phase 2 post-execution validation, commit invariant, version binding, outcome precedence, and conditional assumptions from Constraining the Commit Boundary v2.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "phase":  {
+                                                                           "type":  "string",
+                                                                           "enum":  [
+                                                                                        "PHASE_1",
+                                                                                        "PHASE_2"
+                                                                                    ]
+                                                                       },
+                                                             "actionClass":  {
+                                                                                 "type":  "string",
+                                                                                 "enum":  [
+                                                                                              "READ",
+                                                                                              "STAGE_LOCAL",
+                                                                                              "REVERSIBLE_WRITE",
+                                                                                              "IRREVERSIBLE_WRITE"
+                                                                                          ]
+                                                                             }
+                                                         },
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "search_concepts",
+                      "title":  "Search DIO/ODI concepts",
+                      "description":  "Searches the versioned 40-concept canonical DIO/ODI Reference Vocabulary snapshot by preferred label, alternate label, URI fragment, definition, or scope note.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "query":  {
+                                                                           "type":  "string",
+                                                                           "minLength":  1,
+                                                                           "maxLength":  180
+                                                                       },
+                                                             "limit":  {
+                                                                           "default":  10,
+                                                                           "type":  "integer",
+                                                                           "minimum":  1,
+                                                                           "maximum":  30
+                                                                       }
+                                                         },
+                                          "required":  [
+                                                           "query"
+                                                       ],
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_concept",
+                      "title":  "Get canonical concept",
+                      "description":  "Returns the canonical URI, definition, scope note, and direct vocabulary relations for one concept in the current Reference Vocabulary snapshot.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "identifier":  {
+                                                                                "type":  "string",
+                                                                                "minLength":  1,
+                                                                                "maxLength":  240
+                                                                            }
+                                                         },
+                                          "required":  [
+                                                           "identifier"
+                                                       ],
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_relations",
+                      "title":  "Get concept relations",
+                      "description":  "Returns direct broader, narrower, and related links for a canonical DIO/ODI concept. This is not a SPARQL endpoint or a general graph query engine.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "identifier":  {
+                                                                                "type":  "string",
+                                                                                "minLength":  1,
+                                                                                "maxLength":  240
+                                                                            }
+                                                         },
+                                          "required":  [
+                                                           "identifier"
+                                                       ],
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_application_mapping",
+                      "title":  "Get DIO/ODI application mapping",
+                      "description":  "Returns a bounded section of the derived Agentic ER commit-boundary architecture mapping or the Policy-as-Code mapping. Derived mappings are non-normative and keep their epistemic status explicit.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+                                                             "mapping":  {
+                                                                             "default":  "agentic-er",
+                                                                             "type":  "string",
+                                                                             "enum":  [
+                                                                                          "agentic-er",
+                                                                                          "policy-as-code"
+                                                                                      ]
+                                                                         },
+                                                             "section":  {
+                                                                             "default":  "all",
+                                                                             "type":  "string",
+                                                                             "enum":  [
+                                                                                          "all",
+                                                                                          "overview",
+                                                                                          "diagnostic-to-constraint",
+                                                                                          "evidence",
+                                                                                          "authorization",
+                                                                                          "boundary"
+                                                                                      ]
+                                                                         }
+                                                         },
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_policy_as_code_mapping",
+                      "title":  "Get Policy-as-Code mapping",
+                      "description":  "Returns the 11 integration obligations mapped to OPA/Rego and Cedar, including the boundary between policy evaluation and application-level evidence, version, and write enforcement.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+
+                                                         },
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  },
+                  {
+                      "name":  "get_reference_status",
+                      "title":  "Get Reference Model status",
+                      "description":  "Returns current release, Vocabulary, application mapping, and live Semantic Change Feed version metadata with the archive/live distinction made explicit.",
+                      "inputSchema":  {
+                                          "type":  "object",
+                                          "properties":  {
+
+                                                         },
+                                          "$schema":  "https://json-schema.org/draft/2020-12/schema"
+                                      },
+                      "annotations":  {
+                                          "readOnlyHint":  true,
+                                          "destructiveHint":  false,
+                                          "idempotentHint":  true,
+                                          "openWorldHint":  false
+                                      }
+                  }
+              ],
+    "version":  "0.1.4"
+}
