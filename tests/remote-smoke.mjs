@@ -4,7 +4,7 @@ import { performance } from "node:perf_hooks";
 
 const DEFAULT_BASE_URL = "https://mcp.danielberanek.cz";
 const PROTOCOL_VERSION = "2026-07-28";
-const EXPECTED_SERVICE_VERSION = "0.1.4";
+const EXPECTED_SERVICE_VERSION = "0.1.5";
 const CLIENT_INFO = { name: "dio-odi-mcp-production-smoke", version: "1.0.0" };
 const CLIENT_META = {
   "io.modelcontextprotocol/protocolVersion": PROTOCOL_VERSION,
@@ -24,6 +24,7 @@ function resolveUrls(raw) {
     origin: base.origin,
     root: `${base.origin}${rootPath || "/"}`,
     health: `${base.origin}${rootPath}/healthz`,
+    privacy: `${base.origin}${rootPath}/privacy/`,
     robots: `${base.origin}${rootPath}/robots.txt`,
     sitemap: `${base.origin}${rootPath}/sitemap.xml`,
     llms: `${base.origin}${rootPath}/llms.txt`,
@@ -183,6 +184,23 @@ const EXPECTED_RESOURCES = [
   "dio-odi://mappings/policy-as-code"
 ];
 
+await check("public privacy policy is reachable", async () => {
+  const response = await fetch(urls.privacy, { signal: AbortSignal.timeout(15000) });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /text\/html/i);
+  const html = await response.text();
+  assert.match(html, /<title>Privacy Policy \| DIO\/ODI MCP<\/title>/);
+  assert.match(html, /dan@danielberanek\.cz/);
+  assert.match(html, /Cloudflare Workers Logs/);
+  assert.match(html, /three days/i);
+  assert.match(html, /https:\/\/uoou\.gov\.cz\//);
+
+  const head = await fetch(urls.privacy, { method: "HEAD", signal: AbortSignal.timeout(15000) });
+  assert.equal(head.status, 200);
+  assert.match(head.headers.get("content-type") ?? "", /text\/html/i);
+  assert.equal(await head.text(), "");
+});
+
 await check("service root is reachable", async () => {
   const response = await fetch(urls.root, { signal: AbortSignal.timeout(15000) });
   assert.equal(response.status, 200);
@@ -192,7 +210,7 @@ await check("service root is reachable", async () => {
   assert.match(html, /id="quick-start"/);
   assert.match(html, /get_mutation_guardrail_profile/);
   assert.match(html, /Live Semantic Change Feed/);
-  assert.match(html, /v0\.1\.4/);
+  assert.match(html, /v0\.1\.5/);
   const liveFeed = await fetchLiveScf();
   const expectedScfStatus = `${liveFeed.feed_version} · schema v${liveFeed.schema_version} · ${liveFeed.event_count} events through ${formatScfDate(scfCoverageThrough(liveFeed))}`;
   let statusHtml = html;
@@ -208,6 +226,7 @@ await check("service root is reachable", async () => {
   assert.ok(html.includes('rel="api-catalog"') && html.includes("https://mcp.danielberanek.cz/.well-known/api-catalog"));
   assert.match(response.headers.get("link") ?? "", /rel="?api-catalog"?/i);
   assert.match(html, /href="https:\/\/mcp\.danielberanek\.cz\/llms\.txt"/);
+  assert.match(html, /href="\/privacy\/"/);
   assert.ok(html.includes('rel="ard"') && html.includes("https://vocab.danielberanek.cz/.well-known/ard.json"));
   assert.ok(html.includes('rel="ai-catalog"') && html.includes("https://vocab.danielberanek.cz/.well-known/ai-catalog.json"));
 });

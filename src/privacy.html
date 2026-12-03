@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy | DIO/ODI MCP</title>
+<meta name="description" content="Privacy information for the DIO/ODI MCP public, read-only reference service.">
+<meta name="author" content="Daniel Beránek">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mcp.danielberanek.cz/privacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  color-scheme:dark; --page-bg:#111113; --surface:#1b1b1f; --surface-raised:#232329;
+  --surface-soft:#19191d; --text:#e8e8ed; --muted:#b1b1bb; --border:#414149;
+  --border-strong:#585861; --link:#9bbcff; --link-hover:#c9d9ff;
+  --content-width:72rem; --page-gutter:clamp(1rem,2.2vw,1.6rem);
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { background:var(--page-bg); color-scheme:dark; scroll-behavior:smooth; }
+body {
+  width:min(calc(100% - 1.5rem),var(--content-width)); margin:clamp(2rem,4vw,4rem) auto;
+  padding-inline:var(--page-gutter); background:var(--page-bg); color:var(--text);
+  font:1rem/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  overflow-wrap:anywhere;
+}
+a { color:var(--link); text-decoration-thickness:.08em; text-underline-offset:.16em; }
+a:hover { color:var(--link-hover); }
+a:focus-visible { outline:2px solid var(--link); outline-offset:3px; border-radius:.15rem; }
+strong,b { color:#f3f3f7; }
+.site-nav {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1.05rem; width:100%;
+  margin:0 0 1.75rem; padding:.72rem 1rem; border:1px solid var(--border);
+  border-radius:.65rem; background:var(--surface); font-size:.94rem; line-height:1.35;
+}
+.site-nav a { display:inline-flex; align-items:center; padding:.25rem .1rem; text-decoration:none; }
+.site-nav a[aria-current="page"] { font-weight:700; text-decoration:underline; text-underline-offset:.32em; }
+.page-hero {
+  margin:0 0 2.2rem; padding:clamp(1.2rem,3vw,2.2rem);
+  border:1px solid var(--border); border-radius:.85rem;
+  background:linear-gradient(145deg,var(--surface-raised),var(--surface));
+}
+.page-hero-kicker {
+  margin:0 0 .45rem; color:var(--muted); font-size:.86rem; font-weight:650;
+  letter-spacing:.085em; line-height:1.4; text-transform:uppercase;
+}
+h1 { margin:.3rem 0 .7rem; color:var(--text); font-size:clamp(1.85rem,3.5vw,2.65rem); letter-spacing:-.027em; line-height:1.18; }
+.page-hero-lead { max-width:74ch; margin:0; color:var(--muted); font-size:1.05rem; }
+main { width:100%; }
+section { margin-block:2.2rem; scroll-margin-top:1.2rem; }
+h2 { margin:0 0 .7rem; color:var(--text); font-size:clamp(1.3rem,2vw,1.65rem); line-height:1.25; }
+h3 { margin:1.1rem 0 .45rem; color:var(--text); font-size:1.08rem; line-height:1.3; }
+p { max-width:86ch; margin:.75rem 0; }
+ul { max-width:86ch; padding-left:1.4rem; }
+li+li { margin-top:.35rem; }
+.note {
+  margin-block:1.1rem; padding:.85rem 1rem .85rem 1.15rem; border-left:4px solid var(--border-strong);
+  border-radius:.45rem; background:var(--surface-soft); color:var(--muted);
+}
+.site-footer {
+  margin-top:2.5rem; padding-top:1.2rem; border-top:1px solid var(--border);
+  color:var(--muted); font-size:.92rem;
+}
+.site-footer p { margin:.4rem 0; }
+@media (max-width:760px) {
+  body { width:100%; margin-block:1.5rem; padding-inline:1rem; font-size:.98rem; }
+  .site-nav { gap:.45rem .8rem; padding:.65rem .75rem; }
+  .page-hero { padding:1rem; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary navigation">
+  <a href="/">DIO/ODI MCP</a>
+  <a href="https://vocab.danielberanek.cz/">DIO/ODI Reference Model</a>
+  <a href="https://github.com/dan-beranek/dio-odi-mcp">Source repository</a>
+  <a href="/privacy/" aria-current="page">Privacy Policy</a>
+</nav>
+<main>
+<header class="page-hero">
+  <p class="page-hero-kicker">DIO/ODI MCP · Service information</p>
+  <h1>Privacy Policy</h1>
+  <p class="page-hero-lead">This notice explains how personal data is handled when you visit the DIO/ODI MCP website or send requests to its public Model Context Protocol (MCP) endpoint.</p>
+  <p><strong>Last updated:</strong> 2 December 2026</p>
+</header>
+
+<section id="controller">
+  <h2>1. Data controller and contact</h2>
+  <p>The data controller is <strong>Daniel Beránek</strong>, the independent operator of the DIO/ODI MCP service, based in Brno, Czech Republic.</p>
+  <p>Privacy enquiries and requests concerning your personal data: <a href="mailto:dan@danielberanek.cz">dan@danielberanek.cz</a>. Website: <a href="https://danielberanek.cz/">danielberanek.cz</a>.</p>
+</section>
+
+<section id="scope">
+  <h2>2. Scope and nature of the service</h2>
+  <p>This policy applies to the public website at <a href="https://mcp.danielberanek.cz/">mcp.danielberanek.cz</a>, including this page, and to the MCP endpoint at <code>https://mcp.danielberanek.cz/mcp</code>.</p>
+  <p>DIO/ODI MCP is a public, stateless, read-only reference service. It returns versioned DIO/ODI reference material and selected integration mappings. It does not access an integrating application's identity graph, evidence stores, customer database or domain policies, and it does not authorise or execute production writes.</p>
+</section>
+
+<section id="data">
+  <h2>3. Data that may be processed</h2>
+  <p><strong>Connection and technical data.</strong> When a request reaches the Worker, the service and its infrastructure may process the network address made available by Cloudflare (including the <code>CF-Connecting-IP</code> value), request method and URL, timestamps, response status and other technical invocation metadata. The Worker uses the IP-derived value as a rate-limiting key to protect the public endpoint against excessive requests.</p>
+  <p><strong>MCP request data.</strong> To answer an MCP request, the service processes the requested MCP operation and the arguments supplied by the client. Tool arguments are intended for short labels and domain-context descriptors, not personal data or private application records. The service does not need personal data to return its reference material.</p>
+  <p><strong>Messages sent by email.</strong> When you contact the controller, the controller processes the contact details and message content you choose to provide, for the purpose of responding and handling any related follow-up.</p>
+  <div class="note"><strong>Please do not submit personal or confidential information.</strong> Do not send API tokens, private evidence, production graph records, personal data or sensitive application context to this public MCP service. See the <a href="https://github.com/dan-beranek/dio-odi-mcp/blob/main/SECURITY.md">security policy</a>.</div>
+</section>
+
+<section id="purposes">
+  <h2>4. Purposes and legal bases</h2>
+  <p>Technical and request data is processed to provide the requested reference response, operate the endpoint, apply rate limits, prevent abuse, maintain service security, and diagnose availability or technical faults. The legal basis is the controller's legitimate interest under Article 6(1)(f) GDPR in operating and securing a public technical service.</p>
+  <p>When you contact the controller, contact details and message content are processed to respond to your enquiry and manage any resulting correspondence. The legal basis is the controller's legitimate interest in handling the communication and, where applicable, compliance with a legal obligation under Article 6(1)(c) GDPR.</p>
+  <p>The service does not use request data for advertising, behavioural profiling or marketing analytics.</p>
+</section>
+
+<section id="cloudflare">
+  <h2>5. Cloudflare infrastructure and observability logs</h2>
+  <p>The service runs on <strong>Cloudflare Workers</strong>. Cloudflare, Inc. provides the hosting, network and platform services used to receive and process requests, apply rate limiting, and provide operational logs. Cloudflare processes personal data on the controller's behalf where it acts as a processor; it may also process some information under its own terms for platform security and legal purposes.</p>
+  <p>Cloudflare Workers Logs are enabled for this Worker. Invocation logs and log persistence are enabled; Workers Trace is disabled. Cloudflare describes invocation logs as containing request, response and related metadata. The Worker does not add custom application logs of MCP tool arguments or request bodies.</p>
+  <p>The Worker is configured to redact query strings from observability records. This setting removes query strings from request URLs; it is <strong>not</strong> a general redaction of HTTP headers or request and response bodies. Do not treat it as permission to include personal or confidential information in an MCP request.</p>
+  <p>Under Cloudflare's currently documented Workers Free plan, Workers Logs have a retention period of <strong>three days</strong>. This is the documented retention for those Workers Logs, not a guarantee that every category of data processed by Cloudflare's wider network or security services is deleted on the same schedule. See <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/">Cloudflare Workers Logs documentation</a>.</p>
+  <p>Cloudflare states that stored Workers Logs follow an account's Customer Metadata Boundary when one is configured; otherwise, logs may be stored in Cloudflare's core data centres globally. For details about Cloudflare's processing terms and international-transfer safeguards, see its <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Data Processing Addendum</a> and <a href="https://www.cloudflare.com/privacypolicy/">Privacy Policy</a>.</p>
+</section>
+
+<section id="storage">
+  <h2>6. Storage and retention by the service</h2>
+  <p>The Worker is stateless. The service does not operate an application database, user-account system, Cloudflare KV namespace, Durable Object or other application-level store for MCP request and response content. Request data is processed to produce the response and is not intentionally retained in a service-controlled application database. Cloudflare's platform logs are described separately above.</p>
+  <p>If you contact the controller by email, the correspondence is kept for as long as reasonably necessary to respond, manage the matter and establish or defend legal claims, or as long as applicable law requires.</p>
+</section>
+
+<section id="recipients">
+  <h2>7. Recipients and other services</h2>
+  <p>Cloudflare, Inc. is the infrastructure provider described above. Access to operational data is limited to what is needed to operate, secure and troubleshoot the service.</p>
+  <p>If you access the endpoint through a third-party MCP client or AI service, that provider may separately process your account information, prompts, conversation history and other data under its own terms and privacy policy. This notice covers the processing carried out by the DIO/ODI MCP operator and the relevant Cloudflare infrastructure; it does not govern the independent processing performed by your MCP client provider.</p>
+</section>
+
+<section id="transfers">
+  <h2>8. International transfers</h2>
+  <p>Because Cloudflare operates a global network, technical data and logs may be processed outside the European Economic Area. Where Cloudflare processes personal data as a processor, its applicable Data Processing Addendum describes the safeguards used for restricted international transfers, including Standard Contractual Clauses where required. The Cloudflare documents linked above provide further information.</p>
+</section>
+
+<section id="rights">
+  <h2>9. Your data protection rights</h2>
+  <p>Subject to the conditions and limitations in the GDPR, you may request access to your personal data, rectification of inaccurate data, erasure, restriction of processing, or object to processing based on legitimate interests. To exercise a right, contact <a href="mailto:dan@danielberanek.cz">dan@danielberanek.cz</a>. Please describe the request and the service interaction concerned; the controller may ask for proportionate information to verify your identity.</p>
+  <p>You also have the right to lodge a complaint with the Czech supervisory authority, the <a href="https://uoou.gov.cz/">Office for Personal Data Protection (Úřad pro ochranu osobních údajů)</a>. Its <a href="https://uoou.gov.cz/online-formular-pro-podani-stiznosti-na-poruseni-predpisu-na-ochranu-osobnich-udaju">online complaint form</a> is available on the authority's website.</p>
+</section>
+
+<section id="cookies">
+  <h2>10. Cookies and analytics</h2>
+  <p>The DIO/ODI MCP application does not implement user accounts, login sessions, advertising cookies or third-party analytics trackers, and its page code does not use browser storage to identify returning users. Cloudflare may use technical cookies or similar mechanisms for security and network delivery when providing its infrastructure; those mechanisms are governed by Cloudflare's own privacy and cookie information.</p>
+</section>
+
+<section id="automated">
+  <h2>11. Automated decisions</h2>
+  <p>The service does not make decisions about individuals and does not perform profiling that produces legal effects or similarly significant effects. Its outputs are reference information for an integrating application; they are not evidence assessments, authorisations or commit decisions.</p>
+</section>
+
+<section id="changes">
+  <h2>12. Changes to this policy</h2>
+  <p>This policy may be updated when the service, its infrastructure configuration or applicable legal requirements change. The latest revision date is shown at the top of this page.</p>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>Daniel Beránek · <a href="https://orcid.org/0009-0004-0050-0264">ORCID 0009-0004-0050-0264</a> · <a href="https://danielberanek.cz/manifest-dio/">DIO/ODI Hub</a></p>
+  <p><a href="/">DIO/ODI MCP home</a> · <a href="https://github.com/dan-beranek/dio-odi-mcp">Source repository</a> · <a href="https://mcp.danielberanek.cz/llms.txt">LLM-readable overview</a></p>
+</footer>
+</body>
+</html>
