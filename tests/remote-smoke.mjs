@@ -236,7 +236,7 @@ await check("homepage publishes the canonical registry-driven page profile", asy
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /name="dio-odi-keyword-profile-id" content="dio-odi-mcp-home"/);
-  assert.match(html, /name="dio-odi-keyword-registry-version" content="2\.11\.1"/);
+  assert.match(html, /name="dio-odi-keyword-registry-version" content="2\.11\.2"/);
   assert.doesNotMatch(html, /__PAGE_(?:KEYWORDS|PROFILE|REGISTRY)/);
   const jsonLdMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
   assert.ok(jsonLdMatch, "Expected homepage JSON-LD");
@@ -264,9 +264,10 @@ await check("homepage publishes the canonical registry-driven page profile", asy
   assert.match(metadataResponse.headers.get("content-type") ?? "", /application\/json/i);
   assert.equal(metadataResponse.headers.get("x-robots-tag"), "noindex");
   const manifest = JSON.parse(metadataBody);
-  assert.equal(manifest.keyword_registry.registry_version, "2.11.1");
+  assert.equal(manifest.keyword_registry.registry_version, "2.11.2");
   const profile = manifest.artifacts.find((item) => item.profile_id === "dio-odi-mcp-home");
   assert.ok(profile, "Expected the canonical MCP homepage profile in the manifest");
+  assert.ok(profile.resolved_keywords.includes("DIO/ODI MCP"), "Expected the canonical MCP product name in the homepage keywords");
   assert.deepEqual(webpage.keywords, profile.resolved_keywords);
   const expectedKeywordMeta = '<meta name="keywords" content="' + profile.resolved_keywords.join(", ") + '">';
   assert.ok(html.includes(expectedKeywordMeta));
