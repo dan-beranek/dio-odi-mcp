@@ -143,6 +143,9 @@ function build(raw) {
     throw new Error(PROFILE_ID + ": homepage-only surface scope mismatch");
   }
   const resolved = resolveKeywords(registry, profile);
+  if (!resolved.includes("DIO/ODI MCP")) {
+    throw new Error(PROFILE_ID + ": canonical product name is missing from the homepage keyword profile");
+  }
   const digest = createHash("sha256").update(raw, "utf8").digest("hex");
   const artifact = {
     profile_id: PROFILE_ID,
