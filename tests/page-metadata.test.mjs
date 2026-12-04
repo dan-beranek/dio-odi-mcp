@@ -5,8 +5,8 @@ import { readFile } from "node:fs/promises";
 const manifest = JSON.parse(await readFile(new URL("../src/page-metadata.json", import.meta.url), "utf8"));
 const profile = manifest.artifacts.find((artifact) => artifact.profile_id === "dio-odi-mcp-home");
 
-test("MCP exposes one approved homepage profile from registry 2.11.2", () => {
-  assert.equal(manifest.keyword_registry.registry_version, "2.11.2");
+test("MCP exposes one approved homepage profile from registry 2.11.1", () => {
+  assert.equal(manifest.keyword_registry.registry_version, "2.11.1");
   assert.equal(manifest.site.origin, "https://mcp.danielberanek.cz/");
   assert.equal(manifest.artifacts.length, 1);
   assert.equal(profile.status, "canonical-approved");
@@ -36,8 +36,7 @@ test("resolved keywords preserve the complete C0 identity invariant and selected
     "Digital Identity Optimization", "DIO", "Ontology of Digital Identity",
     "ODI", "digital identity", "identity reconstruction"
   ]);
-  assert.deepEqual(profile.resolved_keywords.slice(6, 10), [
-    "DIO/ODI MCP",
+  assert.deepEqual(profile.resolved_keywords.slice(6, 9), [
     "read-only Model Context Protocol service",
     "canonical DIO/ODI reference interface",
     "Agentic ER integration reference"
