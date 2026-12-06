@@ -39,12 +39,13 @@ const CHUNK_ORDER = [
   "C6_machine_readable_representation"
 ];
 
+// Track only files that contribute to the rendered homepage. Excluding the
+// generated metadata output and this generator avoids a self-referential
+// lastmod value.
 const PAGE_SOURCE_PATHS = [
   "src/index.ts",
   "src/catalog.mjs",
-  "src/profile.mjs",
-  "src/page-metadata.json",
-  "scripts/generate-page-metadata.mjs"
+  "src/profile.mjs"
 ];
 
 function pageLastmod() {
