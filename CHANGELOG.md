@@ -1,15 +1,12 @@
 # Changelog
 
-## 0.1.5 — 2026-12-02
+## 0.1.5 — 2026-12-06
 
 - Add the MCP server homepage and scalable SVG symbol to the registry metadata.
 - Document every MCP tool input argument and the integration prompt arguments for clearer agent-side tool selection.
-
-## Unreleased
-
-- Synchronize the bundled live SCF status metadata with the published feed: v0.1.14 / schema v0.2.1 / 63 events through 2026-11-25, while preserving the immutable v0.9.0 archive snapshot metadata.
-- Keep the published MCP service version unchanged; this is a live-reference metadata update, not a new software release.
-- Make remote smoke tests compare MCP live-feed metadata with the current public SCF registry, while checking the historical archive snapshot separately.
+- Synchronize the bundled live SCF status metadata with the published feed (v0.1.14 / schema v0.2.1 / 63 events through 2026-11-25), while preserving the immutable v0.9.0 archive snapshot metadata.
+- Make remote smoke tests compare live-feed metadata with the current public SCF registry and check the historical archive snapshot separately.
+- Synchronize Zenodo and CFF metadata to the complete, ordered 51-keyword MCP software profile; the published service version remains 0.1.5.
 
 ## 0.1.1 — 2026-11-11
 

@@ -6,7 +6,7 @@ authors:
   - family-names: Beránek
     given-names: Daniel
     orcid: "https://orcid.org/0009-0004-0050-0264"
-version: 0.1.2
+version: 0.1.5
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24123228"
@@ -27,9 +27,6 @@ keywords:
   - "digital identity"
   - "identity reconstruction"
   - "artificial intelligence"
-  - "search engines"
-  - "knowledge graphs"
-  - "human observers"
   - "Model Context Protocol"
   - "read-only MCP server"
   - "Cloudflare Workers"
