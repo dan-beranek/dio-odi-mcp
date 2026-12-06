@@ -12,7 +12,7 @@ A public, read-only Model Context Protocol server for the DIO/ODI Reference Mode
 
 - MCP endpoint: `https://mcp.danielberanek.cz/mcp`
 - RFC 9727 API Catalog: `https://mcp.danielberanek.cz/.well-known/api-catalog`
-- Machine-readable MCP contract: `https://mcp.danielberanek.cz/schemas/mcp-contract-v0.1.1.json` (MCP-specific; not OpenAPI)
+- Machine-readable MCP contract: `https://mcp.danielberanek.cz/schemas/mcp-contract-v0.1.1.json` (interface-contract snapshot v0.1.1; independent of the software release; MCP-specific, not OpenAPI)
 - Human-readable service root: `https://mcp.danielberanek.cz/`
 - Health: `https://mcp.danielberanek.cz/healthz`
 - LLM-readable overview: `https://mcp.danielberanek.cz/llms.txt`
@@ -66,7 +66,7 @@ The service root is a single human-readable landing page. Its crawler and machin
 - `/sitemap.xml` lists the canonical homepage only, with `lastmod` derived from the latest Git change to its page sources; protocol and health endpoints are not indexable website pages.
 - `/llms.txt` provides a concise service overview, endpoint guidance, tool/resource inventory, version context, and architectural boundaries.
 - `/.well-known/api-catalog` serves an RFC 9727 Linkset catalog for the MCP endpoint, linking the machine-readable MCP contract, service documentation, Server Card, and health endpoint. The Linkset uses `application/linkset+json` with the RFC 9727 profile.
-- `/schemas/mcp-contract-v0.1.1.json` serves the version-controlled machine-readable MCP interface contract; it describes MCP tools, resources, prompts, and protocol boundaries and is not an OpenAPI document.
+- `/schemas/mcp-contract-v0.1.1.json` serves the version-controlled MCP interface-contract snapshot (v0.1.1, independently versioned from the software release); it describes MCP tools, resources, prompts, and protocol boundaries and is not an OpenAPI document.
 - `/mcp/server-card` serves a static Server Card describing the Streamable HTTP endpoint. It follows the experimental MCP Server Card profile (SEP-2127), which is not yet an accepted or official MCP extension.
 - The service homepage advertises two separate domain-level discovery manifests hosted by the canonical Reference Model:
   - ARD v0.91: https://vocab.danielberanek.cz/.well-known/ard.json
@@ -223,17 +223,13 @@ The concept index bundles 40 canonical concepts. The Agentic ER architecture ext
 
 ## Citation and archival metadata
 
-The software is versioned independently from the DIO/ODI Reference Model. `v0.1.0` was the initial public software release. `v0.1.1` republished the same functional implementation with corrected archival metadata. `v0.1.2` adds backward-compatible stateless Streamable HTTP support for 2025-era clients alongside modern MCP `2026-07-28`; it does not change tool schemas or the read-only service boundary. The repository-level `.zenodo.json` is the authoritative metadata projection for the next software archive, and `CITATION.cff` provides GitHub-native citation metadata. When both files are present, Zenodo uses `.zenodo.json` and ignores `CITATION.cff`. The canonical ordered keyword sequence is projected from the Reference Model registry's `mcp-server` work profile. Zenodo has archived v0.1.1 with the version DOI [10.5281/zenodo.24123229](https://doi.org/10.5281/zenodo.24123229); the Concept DOI for the software across versions is [10.5281/zenodo.24123228](https://doi.org/10.5281/zenodo.24123228). The v0.1.2 code update is not yet archived under a separate version DOI; use the Concept DOI when citing the software independently of a specific archived version.
+The software is versioned independently from the DIO/ODI Reference Model. `v0.1.0` was the initial public software release, and `v0.1.1` was a metadata-only archival follow-up. Later maintenance and compatibility work is included in the current archived release, **v0.1.5** (published 6 December 2026).
 
-The Zenodo record uses MIT as the primary software license. This does not change the separate CC BY 4.0 license for embedded DIO/ODI content described below and in `data/ATTRIBUTION.md`.
+The current version-specific Zenodo record is [10.5281/zenodo.24883911](https://doi.org/10.5281/zenodo.24883911). The previous archived v0.1.1 record remains available at [10.5281/zenodo.24123229](https://doi.org/10.5281/zenodo.24123229). The Concept DOI [10.5281/zenodo.24123228](https://doi.org/10.5281/zenodo.24123228) identifies the software across versions.
 
-## Citation
+Use the version DOI when citing a specific archived release. Use the Concept DOI when citing the software independently of a specific release. The repository-level `.zenodo.json` is the authoritative metadata projection for future GitHub → Zenodo releases; `CITATION.cff` provides GitHub-native citation metadata. When both files are present, Zenodo uses `.zenodo.json` and ignores `CITATION.cff`. The canonical ordered keyword sequence is projected from the Reference Model registry's `mcp-server` work profile.
 
-**Version 0.1.1:** [10.5281/zenodo.24123229](https://doi.org/10.5281/zenodo.24123229)  
-**Concept DOI (all versions):** [10.5281/zenodo.24123228](https://doi.org/10.5281/zenodo.24123228)
-
-Beránek, D. (2026). *DIO/ODI MCP: A Read-only Model Context Protocol Server for the DIO/ODI Reference Model and Agentic Entity Resolution Guardrail Mappings* (Version 0.1.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24123229
-
+The machine-readable MCP contract is a separately versioned interface snapshot (`v0.1.1`); that contract version is independent of the software release version.
 ## Licensing
 
 - Source code: MIT; see `LICENSE`.

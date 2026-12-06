@@ -69,7 +69,7 @@ const MCP_SOFTWARE_NODE_JSON = JSON.stringify({
   url: ENTITY_IDENTITIES.service_software.url,
   image: MCP_SOCIAL_IMAGE_URL,
   codeRepository: "https://github.com/dan-beranek/dio-odi-mcp",
-  sameAs: ["https://doi.org/10.5281/zenodo.24123229", "https://doi.org/10.5281/zenodo.24123228"],
+  sameAs: ["https://doi.org/10.5281/zenodo.24883911", "https://doi.org/10.5281/zenodo.24123228"],
   provider: { "@id": ENTITY_IDENTITIES.person.id },
   isPartOf: { "@id": "https://mcp.danielberanek.cz/#website" }
 });
@@ -546,7 +546,7 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 <section id="provenance">
 <h2>Versions and provenance</h2>
 <div class="table-wrap"><table><tbody>
-<tr><th>Software</th><td>DIO/ODI MCP v__SERVICE_VERSION__ · <a href="https://doi.org/10.5281/zenodo.24123229">version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24123228">Concept DOI</a></td></tr>
+<tr><th>Software</th><td>DIO/ODI MCP v__SERVICE_VERSION__ · <a href="https://doi.org/10.5281/zenodo.24883911">version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24123228">Concept DOI</a> · <a href="https://doi.org/10.5281/zenodo.24123229">previous v0.1.1 record</a></td></tr>
 <tr><th>Reference Model archive</th><td>v0.9.0 · <a href="https://doi.org/10.5281/zenodo.24085589">10.5281/zenodo.24085589</a></td></tr>
 <tr><th>Reference Vocabulary</th><td>v0.2.2 · <a href="https://vocab.danielberanek.cz/dio-odi/">Canonical SKOS vocabulary</a></td></tr>
 <tr><th>Live Semantic Change Feed</th><td>v0.1.15 · schema v0.2.1 · 63 events through 25 November 2026 · <a href="https://vocab.danielberanek.cz/semantic-change-feed/events.json">Live feed</a></td></tr>

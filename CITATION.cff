@@ -9,6 +9,9 @@ authors:
 version: 0.1.5
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24883911"
+    description: "Version DOI for software release 0.1.5"
+  - type: doi
     value: "10.5281/zenodo.24123228"
     description: "Concept DOI for the software across versions"
 license: MIT
