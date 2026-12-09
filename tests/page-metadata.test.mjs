@@ -58,7 +58,7 @@ test("all non-invariant terms have profile-specific rationales", () => {
 const homepageSource = await readFile(new URL("../src/index.ts", import.meta.url), "utf8");
 
 test("MCP primary navigation matches the complete canonical global menu", () => {
-  const primary = homepageSource.match(/<nav class="site-nav" aria-label="Primary navigation">([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
+  const primary = homepageSource.match(/<nav class="site-nav" aria-label="Primary navigation">([\s\S]*?)<\/nav>/)?.[1] ?? "";
   const expected = [
     ["DIO/ODI Reference Model", "https://vocab.danielberanek.cz/"],
     ["Reference Vocabulary", "https://vocab.danielberanek.cz/dio-odi/"],
@@ -82,7 +82,7 @@ test("MCP primary navigation matches the complete canonical global menu", () => 
 });
 
 test("MCP page-local links are separated from the global navigation", () => {
-  const local = homepageSource.match(/<nav class="project-nav" aria-label="MCP page navigation">([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
+  const local = homepageSource.match(/<nav class="project-nav" aria-label="MCP page navigation">([\s\S]*?)<\/nav>/)?.[1] ?? "";
   assert.match(local, /href="#tools"/);
-  assert.match(local, /href="https:\\/\\/github\\.com\\/dan-beranek\\/dio-odi-mcp"/);
+  assert.ok(local.includes('href="https://github.com/dan-beranek/dio-odi-mcp"'));
 });
