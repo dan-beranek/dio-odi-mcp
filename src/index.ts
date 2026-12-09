@@ -452,7 +452,9 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 <a href="https://danielberanek.cz/manifest-dio/" target="_blank" rel="noopener noreferrer">DIO/ODI Hub</a>
 </nav>
 <nav class="project-nav" aria-label="MCP page navigation">
+<a href="#quick-start">Quick start</a>
 <a href="#tools">Tools</a>
+<a href="#provenance">Versions and provenance</a>
 <a href="https://github.com/dan-beranek/dio-odi-mcp">Source repository</a>
 </nav>
 <header class="page-hero">
