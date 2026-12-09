@@ -55,6 +55,23 @@ test("all non-invariant terms have profile-specific rationales", () => {
   assert.deepEqual(Object.keys(profile.term_rationales).sort(), [...required].sort());
 });
 
+const privacyHtml = await readFile(new URL("../src/privacy.html", import.meta.url), "utf8");
+test("Privacy policy exposes its canonical C0-first keyword projection", () => {
+  const match = privacyHtml.match(/<meta name="keywords" content="([^"]+)">/);
+  assert.ok(match, "Privacy page must expose meta keywords");
+  const actual = match[1].split(", ");
+  assert.deepEqual(actual.slice(0, 6), [
+    "Digital Identity Optimization", "DIO", "Ontology of Digital Identity",
+    "ODI", "digital identity", "identity reconstruction"
+  ]);
+  assert.deepEqual(actual.slice(6), [
+    "DIO/ODI MCP privacy policy", "GDPR data protection notice",
+    "personal data processing", "MCP request data", "Cloudflare Workers logs",
+    "data protection rights"
+  ]);
+  assert.equal(new Set(actual.map((term) => term.toLowerCase())).size, actual.length);
+});
+
 const homepageSource = await readFile(new URL("../src/index.ts", import.meta.url), "utf8");
 
 test("MCP primary navigation matches the complete canonical global menu", () => {

@@ -342,7 +342,7 @@ const HOME_PAGE_HTML = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIO/ODI MCP v__SERVICE_VERSION__ | Read-only Model Context Protocol service</title>
+<title>DIO/ODI MCP | Read-only Reference Service</title>
 <meta name="description" content="Public, stateless, read-only Model Context Protocol interface to the DIO/ODI Reference Model and selected Agentic ER and Policy-as-Code mappings.">
 <meta name="author" content="Daniel Beránek">
 <meta name="keywords" content="__PAGE_KEYWORDS_HTML__">
