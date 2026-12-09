@@ -19,6 +19,19 @@ test("MCP exposes one approved homepage profile from registry 2.11.1", () => {
   assert.ok(profile.page.lastmod <= new Date().toISOString().slice(0, 10));
 });
 
+test("MCP separates the complete canonical global navigation from local page navigation", async () => {
+  const source = await readFile(new URL("../src/index.ts", import.meta.url), "utf8");
+  const globalNav = source.match(/<nav class="site-nav" aria-label="Primary navigation">([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
+  const localNav = source.match(/<nav class="project-nav" aria-label="MCP page navigation">([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
+  const globalLabels = [...globalNav.matchAll(/>([^<>]+)<\\/a>/g)].map((match) => match[1].trim());
+  assert.deepEqual(globalLabels, ["DIO/ODI Reference Model","Reference Vocabulary","Application Mappings","Corpus Metadata","Research Genealogy","External Reception","Semantic Change Feed","Methodology","MCP","DIO/ODI Hub"]);
+  assert.match(globalNav, /aria-current="page"/);
+  assert.match(localNav, /href="#tools"/);
+  assert.match(localNav, /href="#quick-start"/);
+  assert.doesNotMatch(globalNav, /href="#tools"|Source repository/);
+  assert.match(source, /\\.site-nav,\\.project-nav[^{]*\\{[^}]*flex-wrap:wrap/s);
+});
+
 test("MCP shared identities resolve from the pinned Entity Registry", () => {
   assert.equal(manifest.schema_version, "1.2.0");
   assert.equal(manifest.entity_registry.version, "0.1.1");
