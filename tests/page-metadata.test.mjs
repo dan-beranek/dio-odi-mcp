@@ -86,3 +86,19 @@ test("MCP page-local links are separated from the global navigation", () => {
   assert.match(local, /href="#tools"/);
   assert.ok(local.includes('href="https://github.com/dan-beranek/dio-odi-mcp"'));
 });
+
+test("MCP page-local navigation exposes its sections in order", () => {
+  const local = homepageSource.match(/<nav class="project-nav" aria-label="MCP page navigation">([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  const links = [...local.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((match) => [match[2].trim(), match[1]]);
+  assert.deepEqual(links, [
+    ["Quick start", "#quick-start"],
+    ["Tools", "#tools"],
+    ["Versions and provenance", "#provenance"],
+    ["Source repository", "https://github.com/dan-beranek/dio-odi-mcp"]
+  ]);
+});
+
+test("MCP global and local navigation remain wrap-capable at narrow viewports", () => {
+  assert.match(homepageSource, /\.site-nav\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
+  assert.match(homepageSource, /\.project-nav\s*\{[^}]*display:flex[^}]*flex-wrap:wrap/s);
+});
