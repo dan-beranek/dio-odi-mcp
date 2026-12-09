@@ -389,9 +389,10 @@ body { width:min(calc(100% - 1.5rem),var(--content-width)); margin:clamp(2rem,4v
 a { color:var(--link); text-decoration-thickness:.08em; text-underline-offset:.16em; } a:hover { color:var(--link-hover); }
 a:focus-visible { outline:2px solid var(--link); outline-offset:3px; border-radius:.15rem; }
 strong,b { color:#f3f3f7; }
-.site-nav { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1.05rem; width:100%; margin:0 0 1.75rem; padding:.72rem 1rem; border:1px solid var(--border); border-radius:.65rem; background:var(--surface); font-size:.94rem; line-height:1.35; }
-.site-nav a { display:inline-flex; align-items:center; padding:.25rem .1rem; text-decoration:none; font-weight:500; }
-.site-nav a[aria-current="page"] { font-weight:700; text-decoration:underline; text-decoration-color:var(--border-strong); text-decoration-thickness:2px; text-underline-offset:.32em; }
+.site-nav,.project-nav { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1.05rem; width:100%; margin:0 0 .65rem; padding:.72rem 1rem; border:1px solid var(--border); border-radius:.65rem; background:var(--surface); font-size:.94rem; line-height:1.35; }
+.project-nav { margin-bottom:1.75rem; background:var(--surface-soft); }
+.site-nav a,.project-nav a { display:inline-flex; align-items:center; padding:.25rem .1rem; text-decoration:none; font-weight:500; }
+.site-nav a[aria-current="page"],.project-nav a[aria-current="location"] { font-weight:700; text-decoration:underline; text-decoration-color:var(--border-strong); text-decoration-thickness:2px; text-underline-offset:.32em; }
 .page-hero { margin:0 0 2.5rem; padding:clamp(1.2rem,3vw,2.2rem); border:1px solid var(--border); border-radius:.85rem; background:linear-gradient(145deg,var(--surface-raised),var(--surface)); }
 .page-hero-kicker { margin:0 auto .45rem; color:var(--muted); font-size:.86rem; font-weight:650; letter-spacing:.085em; line-height:1.4; text-align:center; text-transform:uppercase; }
 h1 { width:min(100%,68ch); margin:.65rem auto .85rem; color:var(--text); font-size:clamp(1.85rem,3.5vw,2.65rem); letter-spacing:-.027em; line-height:1.18; text-align:center; text-wrap:balance; }
@@ -424,7 +425,7 @@ ul { padding-left:1.4rem; } li+li { margin-top:.35rem; }
 hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 @media (max-width:760px) {
   body { width:100%; margin-block:1.5rem; padding-inline:1rem; font-size:.98rem; }
-  .site-nav { gap:.45rem .8rem; padding:.65rem .75rem; }
+  .site-nav,.project-nav { gap:.45rem .8rem; padding:.65rem .75rem; }
   .card-grid,.page-hero-metrics { grid-template-columns:1fr; }
   .page-hero { padding:1rem; } .definition-list>div { grid-template-columns:1fr; gap:.25rem; }
   .resource-list { columns:1; } table { font-size:.88rem; } th,td { padding:.55rem; }
@@ -440,9 +441,18 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 <a href="https://vocab.danielberanek.cz/" aria-label="DIO/ODI Reference Model home">DIO/ODI Reference Model</a>
 <a href="https://vocab.danielberanek.cz/dio-odi/">Reference Vocabulary</a>
 <a href="https://vocab.danielberanek.cz/mappings/">Application Mappings</a>
+<a href="https://vocab.danielberanek.cz/metadata/">Corpus Metadata</a>
+<a href="https://vocab.danielberanek.cz/research-genealogy/">Research Genealogy</a>
 <a href="https://vocab.danielberanek.cz/external-reception/">External Reception</a>
+<a href="https://vocab.danielberanek.cz/semantic-change-feed/">Semantic Change Feed</a>
+<a href="https://method.danielberanek.cz/">Methodology</a>
 <a href="https://mcp.danielberanek.cz/" aria-current="page">MCP</a>
+<a href="https://danielberanek.cz/manifest-dio/" target="_blank" rel="noopener noreferrer">DIO/ODI Hub</a>
+</nav>
+<nav class="project-nav" aria-label="MCP page navigation">
+<a href="#quick-start">Quick start</a>
 <a href="#tools">Tools</a>
+<a href="#provenance">Versions and provenance</a>
 <a href="https://github.com/dan-beranek/dio-odi-mcp">Source repository</a>
 </nav>
 <header class="page-hero">
