@@ -21,15 +21,21 @@ test("MCP exposes one approved homepage profile from registry 2.11.1", () => {
 
 test("MCP separates the complete canonical global navigation from local page navigation", async () => {
   const source = await readFile(new URL("../src/index.ts", import.meta.url), "utf8");
-  const globalNav = source.match(/<nav class="site-nav" aria-label="Primary navigation">([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
-  const localNav = source.match(/<nav class="project-nav" aria-label="MCP page navigation">([\\s\\S]*?)<\\/nav>/)?.[1] ?? "";
-  const globalLabels = [...globalNav.matchAll(/>([^<>]+)<\\/a>/g)].map((match) => match[1].trim());
+  const globalStart = source.indexOf('<nav class="site-nav" aria-label="Primary navigation">');
+  const globalEnd = source.indexOf("</nav>", globalStart);
+  const localStart = source.indexOf('<nav class="project-nav" aria-label="MCP page navigation">');
+  const localEnd = source.indexOf("</nav>", localStart);
+  assert.ok(globalStart >= 0 && globalEnd > globalStart);
+  assert.ok(localStart > globalEnd && localEnd > localStart);
+  const globalNav = source.slice(globalStart, globalEnd);
+  const localNav = source.slice(localStart, localEnd);
+  const globalLabels = [...globalNav.matchAll(/>([^<>]+)<\/a>/g)].map((match) => match[1].trim());
   assert.deepEqual(globalLabels, ["DIO/ODI Reference Model","Reference Vocabulary","Application Mappings","Corpus Metadata","Research Genealogy","External Reception","Semantic Change Feed","Methodology","MCP","DIO/ODI Hub"]);
   assert.match(globalNav, /aria-current="page"/);
   assert.match(localNav, /href="#tools"/);
   assert.match(localNav, /href="#quick-start"/);
   assert.doesNotMatch(globalNav, /href="#tools"|Source repository/);
-  assert.match(source, /\\.site-nav,\\.project-nav[^{]*\\{[^}]*flex-wrap:wrap/s);
+  assert.match(source, /\.site-nav,\.project-nav[^{]*\{[^}]*flex-wrap:wrap/s);
 });
 
 test("MCP shared identities resolve from the pinned Entity Registry", () => {
