@@ -54,3 +54,35 @@ test("all non-invariant terms have profile-specific rationales", () => {
   const required = profile.resolved_keywords.filter((term) => !invariant.has(term));
   assert.deepEqual(Object.keys(profile.term_rationales).sort(), [...required].sort());
 });
+
+const homepageSource = await readFile(new URL("../src/index.ts", import.meta.url), "utf8");
+
+test("MCP primary navigation matches the complete canonical global menu", () => {
+  const primary = homepageSource.match(/<nav class="site-nav" aria-label="Primary navigation">([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  const expected = [
+    ["DIO/ODI Reference Model", "https://vocab.danielberanek.cz/"],
+    ["Reference Vocabulary", "https://vocab.danielberanek.cz/dio-odi/"],
+    ["Application Mappings", "https://vocab.danielberanek.cz/mappings/"],
+    ["Corpus Metadata", "https://vocab.danielberanek.cz/metadata/"],
+    ["Research Genealogy", "https://vocab.danielberanek.cz/research-genealogy/"],
+    ["External Reception", "https://vocab.danielberanek.cz/external-reception/"],
+    ["Semantic Change Feed", "https://vocab.danielberanek.cz/semantic-change-feed/"],
+    ["Methodology", "https://method.danielberanek.cz/"],
+    ["MCP", "https://mcp.danielberanek.cz/"],
+    ["DIO/ODI Hub", "https://danielberanek.cz/manifest-dio/"]
+  ];
+  let previous = -1;
+  for (const [label, href] of expected) {
+    const position = primary.indexOf(`href="${href}"`);
+    assert.ok(position > previous, `Missing or out-of-order primary item: ${label}`);
+    previous = position;
+  }
+  assert.ok(!primary.includes('href="#tools"'));
+  assert.ok(!primary.includes("Source repository"));
+});
+
+test("MCP page-local links are separated from the global navigation", () => {
+  const local = homepageSource.match(/<nav class="project-nav" aria-label="MCP page navigation">([\s\S]*?)<\/nav>/)?.[1] ?? "";
+  assert.match(local, /href="#tools"/);
+  assert.ok(local.includes('href="https://github.com/dan-beranek/dio-odi-mcp"'));
+});
