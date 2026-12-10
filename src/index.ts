@@ -14,6 +14,7 @@ import {
   RESOURCE_DOCS,
   REFERENCE_STATUS
 } from "./catalog.mjs";
+import { searchOrkgRecords, getOrkgRecordGraph } from "./orkg.mjs";
 import {
   buildMutationGuardrailProfile,
   findConcept,
@@ -130,7 +131,7 @@ function createServer() {
       version: SERVICE_VERSION
     },
     {
-      instructions: "Public read-only DIO/ODI reference service. For Agentic ER, start with get_mutation_guardrail_profile. Treat canonical definitions as canonical-reference and mapping examples as illustrative. This server does not instantiate domain policy, assess evidence, authorize a mutation, or return commit verdicts. The integrating application must perform evidence promotion, Supervisor checks, version validation, and atomic persistence locally."
+      instructions: "Public read-only DIO/ODI reference service. For Agentic ER, start with get_mutation_guardrail_profile. Use search_orkg_records and get_orkg_record_graph to discover and inspect public ORKG publication-graph records; these expose direct graph edges only. Treat canonical definitions as canonical-reference and mapping examples as illustrative. This server does not instantiate domain policy, assess evidence, authorize a mutation, or return commit verdicts. The integrating application must perform evidence promotion, Supervisor checks, version validation, and atomic persistence locally."
     }
   );
 
@@ -267,6 +268,36 @@ function createServer() {
     async () => jsonResult(REFERENCE_STATUS)
   );
 
+  server.registerTool(
+    "search_orkg_records",
+    {
+      title: "Search ORKG records",
+      description: "Searches public ORKG resources by a label substring and returns bounded record metadata including ORKG IDs and external URIs. Use this to find a paper, Reference Model record, release, or vocabulary snapshot before requesting its graph. This is ORKG label lookup, not full-text or semantic search. It is read-only.",
+      annotations: READ_ONLY_ANNOTATIONS,
+      inputSchema: z.object({
+        query: z.string().min(1).max(180).describe("Label substring to search for in public ORKG resource records."),
+        limit: z.number().int().min(1).max(10).default(5).describe("Maximum number of records to return (1–10); defaults to 5.")
+      })
+    },
+    async (input) => jsonResult(await searchOrkgRecords(input))
+  );
+
+  server.registerTool(
+    "get_orkg_record_graph",
+    {
+      title: "Get ORKG record and direct graph relations",
+      description: "Retrieves one public ORKG resource and a bounded page of its direct incoming and/or outgoing statements. Use a resource ID returned by search_orkg_records or a known ORKG ID. The default direction is both. Each call is limited to one graph hop; continue traversal by calling this tool with a neighbouring resource ID from a returned statement. The result preserves statement, subject, predicate, object, resource, and external-URI identifiers. It is read-only and does not create or modify ORKG data.",
+      annotations: READ_ONLY_ANNOTATIONS,
+      inputSchema: z.object({
+        resourceId: z.string().regex(/^R\\d{1,20}$/).describe("ORKG resource ID, for example R2001013."),
+        direction: z.enum(["both", "outgoing", "incoming"]).default("both").describe("Select direct outgoing statements, incoming statements, or both directions."),
+        page: z.number().int().min(0).max(20).default(0).describe("Zero-based page number. Pages are bounded to 0–20."),
+        size: z.number().int().min(1).max(100).default(50).describe("Statements per direction and page (1–100); defaults to 50.")
+      })
+    },
+    async (input) => jsonResult(await getOrkgRecordGraph(input))
+  );
+
   for (const [uri, resource] of Object.entries(RESOURCE_DOCS)) {
     server.registerResource(
       resource.name,
@@ -330,7 +361,7 @@ const MACHINE_DOCUMENTS: Record<string, { content: string; contentType: string; 
     contentType: 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
     headers: { Link: '<https://mcp.danielberanek.cz/.well-known/api-catalog>; rel="api-catalog"' }
   },
-  "/schemas/mcp-contract-v0.1.1.json": {
+  "/schemas/mcp-contract-v0.1.2.json": {
     content: JSON.stringify(MCP_CONTRACT, null, 2) + "\n",
     contentType: "application/json; charset=utf-8"
   },
@@ -463,7 +494,7 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 <p class="page-hero-lead">A public, stateless, read-only Model Context Protocol interface to a versioned DIO/ODI Reference Model snapshot and selected derived Agentic ER and Policy-as-Code mappings.</p>
 <div class="page-hero-metrics">
 <div class="page-hero-stat"><strong>v__SERVICE_VERSION__</strong><span>Software release</span></div>
-<div class="page-hero-stat"><strong>10</strong><span>Read-only tools</span></div>
+<div class="page-hero-stat"><strong>12</strong><span>Read-only tools</span></div>
 <div class="page-hero-stat"><strong>7</strong><span>Resources · 1 prompt</span></div>
 </div>
 <div class="endpoint">
@@ -487,7 +518,7 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 </section>
 <section id="use-cases">
 <h2>Start with a use case</h2>
-<p class="intro">The service exposes bounded reference material for an integrating application. Choose the entry point that matches the work being designed.</p>
+<p class="intro">The service exposes bounded reference material for an integrating application and read-only access to the DIO/ODI publication graph in ORKG. Choose the entry point that matches the work being designed.</p>
 <div class="card-grid">
 <article class="card"><span class="tag">Agentic ER</span><h3>Identity-changing mutation</h3><p>Retrieve a mutation-specific diagnostic profile for a proposed merge, split, or unmerge.</p><p><code>get_mutation_guardrail_profile</code></p></article>
 <article class="card"><span class="tag">Evidence</span><h3>Evidence admission and promotion</h3><p>Inspect the reference contract for quarantine, UNVERIFIED evidence, claim-specific eligibility, and promotion requirements.</p><p><code>get_evidence_promotion_contract</code></p></article>
@@ -516,7 +547,7 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 </section>
 <section id="tools">
 <h2>Tool reference</h2>
-<p class="intro">Ten read-only tools are registered. Inputs shown below are the accepted fields; optional fields and defaults are defined by each tool schema.</p>
+<p class="intro">Twelve read-only tools are registered. Inputs shown below are the accepted fields; optional fields and defaults are defined by each tool schema.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Tool</th><th>Input</th><th>Output / use</th></tr></thead>
 <tbody>
@@ -530,6 +561,8 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 <tr><td><code>get_application_mapping</code></td><td><code>mapping</code>, <code>section</code></td><td>A bounded section of the derived Agentic ER or Policy-as-Code mapping.</td></tr>
 <tr><td><code>get_policy_as_code_mapping</code></td><td>None</td><td>Eleven derived integration obligations for OPA/Rego and Cedar.</td></tr>
 <tr><td><code>get_reference_status</code></td><td>None</td><td>Archived Reference Model, Vocabulary, mappings, and live Semantic Change Feed version metadata.</td></tr>
+<tr><td><code>search_orkg_records</code></td><td><code>query</code>, <code>limit</code></td><td>Bounded lookup of public ORKG resource records by label substring.</td></tr>
+<tr><td><code>get_orkg_record_graph</code></td><td><code>resourceId</code>, <code>direction</code>, <code>page</code>, <code>size</code></td><td>One-hop, paginated incoming/outgoing ORKG statements for a resource, including external URIs.</td></tr>
 </tbody></table></div>
 <h3>Resources and prompt</h3>
 <p>The server also publishes seven read-only resources:</p>
@@ -678,7 +711,7 @@ export default {
         "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
         name: "cz.danielberanek/dio-odi-mcp",
         title: "DIO/ODI MCP Reference Service",
-        description: "Read-only DIO/ODI MCP reference service for canonical vocabulary and Agentic ER mappings.",
+        description: "Read-only DIO/ODI MCP reference service for canonical vocabulary, Agentic ER mappings, and public ORKG graph discovery.",
         version: SERVICE_VERSION,
         websiteUrl: "https://mcp.danielberanek.cz/",
         repository: {
