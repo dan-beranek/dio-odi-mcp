@@ -12,10 +12,10 @@ const keywordRegistry = JSON.parse(await readFile(
 const citation = await readFile(new URL("../CITATION.cff", import.meta.url), "utf8");
 
 function readCffKeywords(source) {
-  const match = source.match(/^keywords:\\r?\\n((?:  - .*\\r?\\n?)+)/m);
+  const match = source.match(/^keywords:\r?\n((?:  - "[^"]+"\r?\n?)+)/m);
   assert.ok(match, "CITATION.cff must contain a keyword sequence");
-  return match[1].trimEnd().split(/\\r?\\n/).map((line) => {
-    const item = line.match(/^  - ("(?:[^"\\\\]|\\\\.)*")$/);
+  return match[1].trimEnd().split(/\r?\n/).map((line) => {
+    const item = line.match(/^  - ("[^"]+")$/);
     assert.ok(item, `Unsupported CFF keyword item: ${line}`);
     return JSON.parse(item[1]);
   });
