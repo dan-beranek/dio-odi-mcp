@@ -37,7 +37,7 @@ test("Zenodo and CFF export the complete ordered canonical MCP software keyword 
   assert.ok(Array.isArray(canonicalKeywords));
   assert.equal(canonicalKeywords.length, 51);
   assert.ok(canonicalKeywords.includes("Semantic Connectome"));
-  assert.equal(canonicalKeywords.some((keyword) => /\\bK6\\b/.test(keyword)), false);
+  assert.equal(canonicalKeywords.some((keyword) => keyword.includes("K6")), false);
   assert.ok(keywordRegistry.chunks.C4_semantic_connectome);
   assert.equal("C4_k6" in keywordRegistry.chunks, false);
   assert.equal(JSON.stringify(keywordRegistry).includes("K6"), false);
