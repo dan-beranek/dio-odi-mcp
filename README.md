@@ -6,13 +6,13 @@
 [![DIO/ODI MCP connector on Glama](https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.dan-beranek/dio-odi-mcp)
 [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=DIO%2FODI%20MCP&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.danielberanek.cz%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
-A public, read-only Model Context Protocol server for the DIO/ODI Reference Model and its derived Agentic Entity Resolution commit-boundary mappings.
+A public, read-only Model Context Protocol server for the DIO/ODI Reference Model, derived Agentic Entity Resolution mappings, and live discovery of its publication graph in ORKG.
 
 **Primary use case:** an Agentic ER application asks for a mutation-specific DIO/ODI diagnostic profile, retrieves the relevant illustrative constraint mappings, and uses them as inputs to its own domain policy and local Supervisor implementation.
 
 - MCP endpoint: `https://mcp.danielberanek.cz/mcp`
 - RFC 9727 API Catalog: `https://mcp.danielberanek.cz/.well-known/api-catalog`
-- Machine-readable MCP contract: `https://mcp.danielberanek.cz/schemas/mcp-contract-v0.1.1.json` (interface-contract snapshot v0.1.1; independent of the software release; MCP-specific, not OpenAPI)
+- Machine-readable MCP contract: `https://mcp.danielberanek.cz/schemas/mcp-contract-v0.1.2.json` (interface-contract snapshot v0.1.2; independent of the software release; MCP-specific, not OpenAPI)
 - Human-readable service root: `https://mcp.danielberanek.cz/`
 - Health: `https://mcp.danielberanek.cz/healthz`
 - LLM-readable overview: `https://mcp.danielberanek.cz/llms.txt`
@@ -66,7 +66,7 @@ The service root is a single human-readable landing page. Its crawler and machin
 - `/sitemap.xml` lists the canonical homepage only, with `lastmod` derived from the latest Git change to its page sources; protocol and health endpoints are not indexable website pages.
 - `/llms.txt` provides a concise service overview, endpoint guidance, tool/resource inventory, version context, and architectural boundaries.
 - `/.well-known/api-catalog` serves an RFC 9727 Linkset catalog for the MCP endpoint, linking the machine-readable MCP contract, service documentation, Server Card, and health endpoint. The Linkset uses `application/linkset+json` with the RFC 9727 profile.
-- `/schemas/mcp-contract-v0.1.1.json` serves the version-controlled MCP interface-contract snapshot (v0.1.1, independently versioned from the software release); it describes MCP tools, resources, prompts, and protocol boundaries and is not an OpenAPI document.
+- `/schemas/mcp-contract-v0.1.2.json` serves the version-controlled MCP interface-contract snapshot (v0.1.2, independently versioned from the software release); it describes MCP tools, resources, prompts, and protocol boundaries and is not an OpenAPI document.
 - `/mcp/server-card` serves a static Server Card describing the Streamable HTTP endpoint. It follows the experimental MCP Server Card profile (SEP-2127), which is not yet an accepted or official MCP extension.
 - The service homepage advertises two separate domain-level discovery manifests hosted by the canonical Reference Model:
   - ARD v0.91: https://vocab.danielberanek.cz/.well-known/ard.json
@@ -112,6 +112,8 @@ The Worker is stateless and read-only. It uses Cloudflare's `createMcpHandler` w
 | `get_application_mapping` | Read a bounded Agentic ER mapping section or Policy-as-Code mapping |
 | `get_policy_as_code_mapping` | Read 11 OPA/Rego and Cedar integration obligations |
 | `get_reference_status` | Read current reference, mapping and live SCF version metadata |
+| `search_orkg_records` | Find public ORKG resource records by label substring |
+| `get_orkg_record_graph` | Read one-hop incoming/outgoing ORKG statements with pagination |
 
 Registered resources:
 
@@ -185,7 +187,7 @@ Run the public production smoke suite against the deployed service:
 npm run test:remote
 ```
 
-The modern remote suite uses Node.js built-in `fetch` and the MCP `2026-07-28` Streamable HTTP request contract. It checks the service root and health endpoint, server discovery, all ten tools, all seven resources, the integration prompt, selected semantic invariants, HTTP method handling, CORS behavior, and protocol-header validation. The companion legacy suite performs the `initialize` handshake at `2025-11-25`, confirms the absence of a session ID, and exercises all ten tools, seven resources, and the integration prompt. Run both with `npm run test:remote:all`.
+The modern remote suite uses Node.js built-in `fetch` and the MCP `2026-07-28` Streamable HTTP request contract. It checks the service root and health endpoint, server discovery, all twelve tools, all seven resources, the integration prompt, selected semantic invariants, HTTP method handling, CORS behavior, and protocol-header validation. It also checks live ORKG label lookup and one-hop graph retrieval. The companion legacy suite performs the `initialize` handshake at `2025-11-25`, confirms the absence of a session ID, and exercises all twelve tools, seven resources, and the integration prompt. Run both with `npm run test:remote:all`.
 
 To target another deployment, set `MCP_BASE_URL` to its base URL before running the command. The suite is deliberately sequential and low-volume; it is not a load test and does not deliberately exhaust the configured rate limiter. A manual GitHub Actions workflow, **Production MCP Smoke Tests**, runs both the local checks and this public-endpoint suite and uploads the JSON report.
 
@@ -223,7 +225,7 @@ The concept index bundles 40 canonical concepts. The Agentic ER architecture ext
 
 ## Citation and archival metadata
 
-The software is versioned independently from the DIO/ODI Reference Model. `v0.1.0` was the initial public software release, and `v0.1.1` was a metadata-only archival follow-up. Later maintenance and compatibility work is included in the current archived release, **v0.1.5** (published 6 December 2026).
+The software is versioned independently from the DIO/ODI Reference Model. `v0.1.0` was the initial public software release, and `v0.1.1` was a metadata-only archival follow-up. The current source version is **v0.1.6**, adding read-only ORKG discovery and graph traversal. Its version-specific Zenodo DOI will be added after the release is archived. The previous archived release is **v0.1.5** (published 6 December 2026).
 
 The current version-specific Zenodo record is [10.5281/zenodo.24883911](https://doi.org/10.5281/zenodo.24883911). The previous archived v0.1.1 record remains available at [10.5281/zenodo.24123229](https://doi.org/10.5281/zenodo.24123229). The Concept DOI [10.5281/zenodo.24123228](https://doi.org/10.5281/zenodo.24123228) identifies the software across versions.
 
