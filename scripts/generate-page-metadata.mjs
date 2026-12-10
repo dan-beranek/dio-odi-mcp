@@ -35,7 +35,7 @@ const MCP_API_ENTITY = requiredEntity("service-dio-odi-mcp-api");
 const MCP_SOFTWARE_ENTITY = requiredEntity("software-dio-odi-mcp");
 const CHUNK_ORDER = [
   "C0_identity_invariant", "C1_reconstruction_environments", "C2_work_positioning",
-  "C3_reconstruction_mechanics", "C4_k6", "C5_failures_robustness",
+  "C3_reconstruction_mechanics", "C4_semantic_connectome", "C5_failures_robustness",
   "C6_machine_readable_representation"
 ];
 
@@ -113,8 +113,8 @@ function resolveKeywords(registry, profile) {
     if (name === "C0_identity_invariant" && (choice !== "all" || selected.length !== source.length)) {
       throw new Error(PROFILE_ID + ": C0 identity invariant must be complete");
     }
-    if (name === "C4_k6" && choice !== "all" && choice !== "none") {
-      throw new Error(PROFILE_ID + ": K6 must be selected as a complete block or not at all");
+    if (name === "C4_semantic_connectome" && choice !== "all" && choice !== "none") {
+      throw new Error(PROFILE_ID + ": Semantic Connectome must be selected as a complete block or not at all");
     }
     terms.push(...selected);
   }

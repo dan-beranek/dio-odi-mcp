@@ -6,6 +6,7 @@
 - Synchronize the bundled live Semantic Change Feed status with the canonical feed (v0.1.19 / schema v0.2.1 / 67 events through 2026-12-10), preserving the immutable Reference Model v0.9.0 archive snapshot.
 - Keep the MCP Server Card description within the schema's 100-character limit.
 - Clarify software-version DOI provenance so the v0.1.5 DOI is not presented as the v0.1.6 archive identifier.
+- Correct the canonical keyword label to "Semantic Connectome", retaining the existing 51-keyword sequence without adding a new keyword.
 
 ## 0.1.5 — 2026-12-06
 

@@ -33,8 +33,14 @@ test("Zenodo and Citation File versions match the MCP package version", () => {
 
 test("Zenodo and CFF export the complete ordered canonical MCP software keyword profile", () => {
   assert.equal(keywordRegistry.status, "canonical-approved");
+  assert.equal(keywordRegistry.registry_version, "2.13.1");
   assert.ok(Array.isArray(canonicalKeywords));
   assert.equal(canonicalKeywords.length, 51);
+  assert.ok(canonicalKeywords.includes("Semantic Connectome"));
+  assert.equal(canonicalKeywords.some((keyword) => keyword.includes("K6")), false);
+  assert.ok(keywordRegistry.chunks.C4_semantic_connectome);
+  assert.equal("C4_k6" in keywordRegistry.chunks, false);
+  assert.equal(JSON.stringify(keywordRegistry).includes("K6"), false);
   assert.deepEqual(zenodo.keywords, canonicalKeywords);
   assert.deepEqual(readCffKeywords(citation), canonicalKeywords);
 });
