@@ -216,7 +216,7 @@ The bundled snapshot in `src/catalog.mjs` identifies:
 - Reference Model archive v0.9.0, DOI `10.5281/zenodo.24085589`;
 - Reference Vocabulary v0.2.2;
 - Agentic ER mapping v0.3.1 (120 local architecture concepts and 206 qualified relation assertions);
-- live SCF v0.1.15 / schema v0.2.1 / 63 events through 2026-11-25;
+- live SCF v0.1.19 / schema v0.2.1 / 67 events through 2026-12-10;
 - Policy-as-Code mapping last modified 2026-11-09.
 
 The Reference Model archive and live SCF are intentionally distinct: the live feed was maintained after the v0.9.0 archive. A later vocabulary or mapping update must change the bundled snapshot and its tests through a reviewed pull request. Do not silently overwrite archival version metadata with live values.
@@ -227,7 +227,7 @@ The concept index bundles 40 canonical concepts. The Agentic ER architecture ext
 
 The software is versioned independently from the DIO/ODI Reference Model. `v0.1.0` was the initial public software release, and `v0.1.1` was a metadata-only archival follow-up. The current source version is **v0.1.6**, adding read-only ORKG discovery and graph traversal. Its version-specific Zenodo DOI will be added after the release is archived. The previous archived release is **v0.1.5** (published 6 December 2026).
 
-The current version-specific Zenodo record is [10.5281/zenodo.24883911](https://doi.org/10.5281/zenodo.24883911). The previous archived v0.1.1 record remains available at [10.5281/zenodo.24123229](https://doi.org/10.5281/zenodo.24123229). The Concept DOI [10.5281/zenodo.24123228](https://doi.org/10.5281/zenodo.24123228) identifies the software across versions.
+The previous version-specific Zenodo record, for v0.1.5, is [10.5281/zenodo.24883911](https://doi.org/10.5281/zenodo.24883911). The v0.1.6 version DOI will be linked after the new GitHub release is archived. The previous archived v0.1.1 record remains available at [10.5281/zenodo.24123229](https://doi.org/10.5281/zenodo.24123229). The Concept DOI [10.5281/zenodo.24123228](https://doi.org/10.5281/zenodo.24123228) identifies the software across versions.
 
 Use the version DOI when citing a specific archived release. Use the Concept DOI when citing the software independently of a specific release. The repository-level `.zenodo.json` is the authoritative metadata projection for future GitHub → Zenodo releases; `CITATION.cff` provides GitHub-native citation metadata. When both files are present, Zenodo uses `.zenodo.json` and ignores `CITATION.cff`. The canonical ordered keyword sequence is projected from the Reference Model registry's `mcp-server` work profile.
 
