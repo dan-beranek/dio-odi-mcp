@@ -44,3 +44,34 @@ test("Zenodo and CFF export the complete ordered canonical MCP software keyword 
   assert.deepEqual(zenodo.keywords, canonicalKeywords);
   assert.deepEqual(readCffKeywords(citation), canonicalKeywords);
 });
+
+
+test("Zenodo description documents the complete v0.1.6 MCP surface and boundaries", () => {
+  const description = zenodo.description;
+  const wordCount = description.trim().split(/\s+/).length;
+  const paragraphs = description.split("\n\n").filter((part) => part.trim());
+  assert.ok(wordCount >= 1000, `Expected a full archival description, received ${wordCount} words`);
+  assert.ok(paragraphs.length >= 12, `Expected distinct paragraphs/sections, received ${paragraphs.length}`);
+
+  const requiredTerms = [
+    "get_mutation_guardrail_profile", "get_reconstruction_failure_profile",
+    "get_evidence_promotion_contract", "get_commit_boundary_contract",
+    "search_concepts", "get_concept", "get_relations", "get_application_mapping",
+    "get_policy_as_code_mapping", "get_reference_status",
+    "search_orkg_records", "get_orkg_record_graph",
+    "dio-odi://reference/status", "dio-odi://reference/vocabulary",
+    "dio-odi://diagnostics/reconstruction-failure-taxonomy",
+    "dio-odi://contracts/evidence-promotion", "dio-odi://contracts/commit-boundary",
+    "dio-odi://mappings/agentic-er", "dio-odi://mappings/policy-as-code",
+    "plan_mutation_guardrail_integration",
+    "Entity Substitution", "Merge Failure", "Split Failure", "Entity Omission",
+    "Semantic Fragmentation", "Temporal Discontinuity", "Temporal Misalignment",
+    "Contextual Displacement",
+    "READ", "STAGE_LOCAL", "REVERSIBLE_WRITE", "IRREVERSIBLE_WRITE",
+    "MERGE", "SPLIT", "UNMERGE", "OTHER",
+    "2026-07-28", "2025-11-25", "0.1.19", "0.2.1", "CC BY 4.0", "MIT"
+  ];
+  for (const term of requiredTerms) {
+    assert.ok(description.includes(term), `Zenodo description is missing: ${term}`);
+  }
+});
