@@ -56,7 +56,7 @@ test("CodeMeta distinguishes MIT software from CC BY 4.0 bundled reference conte
   assert.equal(codemeta.hasPart["@type"], "Dataset");
   assert.equal(codemeta.hasPart.license, "https://creativecommons.org/licenses/by/4.0/");
   assert.match(codemeta.description, /software implementation is MIT-licensed/i);
-  assert.match(codemeta.description, /separate CC BY 4\\.0 license/i);
+  assert.ok(codemeta.description.includes("separate CC BY 4.0 license"));
 });
 
 test("CodeMeta exports the complete canonical ordered MCP keyword profile", () => {
