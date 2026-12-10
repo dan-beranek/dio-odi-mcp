@@ -82,7 +82,7 @@ function normalizePage(payload, contentKey = "content") {
 }
 
 async function getJson(path, params, fetchImpl) {
-  const url = new URL(path, ORKG_API_BASE);
+  const url = new URL(`${ORKG_API_BASE}${path}`);
   for (const [key, value] of Object.entries(params ?? {})) {
     url.searchParams.set(key, String(value));
   }
