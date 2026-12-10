@@ -17,7 +17,9 @@ const EXPECTED_TOOLS = [
   "get_relations",
   "get_application_mapping",
   "get_policy_as_code_mapping",
-  "get_reference_status"
+  "get_reference_status",
+  "search_orkg_records",
+  "get_orkg_record_graph"
 ];
 
 const EXPECTED_RESOURCES = [
@@ -44,7 +46,9 @@ const TOOL_CASES = [
   ["get_relations", { identifier: "MergeFailure" }],
   ["get_application_mapping", { mapping: "agentic-er", section: "all" }],
   ["get_policy_as_code_mapping", {}],
-  ["get_reference_status", {}]
+  ["get_reference_status", {}],
+  ["search_orkg_records", { query: "DIO/ODI Reference Model", limit: 5 }],
+  ["get_orkg_record_graph", { resourceId: "R2001013", direction: "outgoing", page: 0, size: 20 }]
 ];
 
 let nextId = 0;
@@ -146,7 +150,7 @@ await check("legacy initialized notification is accepted", async () => {
 });
 
 let listedTools = [];
-await check("legacy tools/list returns all ten read-only tools", async () => {
+await check("legacy tools/list returns all twelve read-only tools", async () => {
   const { response, payload } = await rpc("tools/list");
   assert.equal(response.status, 200);
   listedTools = resultOf(payload).tools;

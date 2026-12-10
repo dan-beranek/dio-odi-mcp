@@ -1,4 +1,4 @@
-# MCP API contract — v0.1.1
+# MCP API contract — v0.1.2
 
 Protocol: MCP TypeScript SDK v2, modern revision `2026-07-28` plus 2025-era legacy Streamable HTTP compatibility through `2025-11-25`, endpoint `/mcp`. Both lanes are stateless and read-only. The legacy lane supports ordinary tools, resources, and prompts but has no protocol sessions, standalone SSE, session recovery, or server-initiated sampling/elicitation. Inputs are validated by Zod and bounded in size. Tool results provide both JSON text content and `structuredContent`.
 
@@ -97,6 +97,14 @@ No inputs. Returns the 11 OPA/Rego and Cedar integration obligations and limitat
 ### `get_reference_status`
 
 No inputs. Returns current archive, Vocabulary, mapping, and live SCF metadata.
+
+### `search_orkg_records`
+
+`query` is a non-empty label substring up to 180 characters; `limit` is an integer from 1 to 10 (default 5). Uses the public ORKG resource-label lookup endpoint. It is not a full-text or semantic search.
+
+### `get_orkg_record_graph`
+
+`resourceId` is an ORKG resource ID matching `R` followed by 1–20 digits. `direction` is `both|outgoing|incoming` (default `both`); `page` is zero-based from 0 to 20; `size` is 1–100 (default 50) per direction. The tool returns the resource metadata plus a bounded page of direct statements. Each request is limited to one graph hop; clients continue by calling the tool with a neighbouring resource ID from a returned statement. The Worker reads the public ORKG REST API live and does not cache or mirror the publication graph.
 
 ## Epistemic-status contract
 

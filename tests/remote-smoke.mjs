@@ -4,7 +4,7 @@ import { performance } from "node:perf_hooks";
 
 const DEFAULT_BASE_URL = "https://mcp.danielberanek.cz";
 const PROTOCOL_VERSION = "2026-07-28";
-const EXPECTED_SERVICE_VERSION = "0.1.5";
+const EXPECTED_SERVICE_VERSION = "0.1.6";
 const CLIENT_INFO = { name: "dio-odi-mcp-production-smoke", version: "1.0.0" };
 const CLIENT_META = {
   "io.modelcontextprotocol/protocolVersion": PROTOCOL_VERSION,
@@ -171,7 +171,9 @@ const EXPECTED_TOOLS = [
   "get_relations",
   "get_application_mapping",
   "get_policy_as_code_mapping",
-  "get_reference_status"
+  "get_reference_status",
+  "search_orkg_records",
+  "get_orkg_record_graph"
 ];
 
 const EXPECTED_RESOURCES = [
@@ -210,7 +212,7 @@ await check("service root is reachable", async () => {
   assert.match(html, /id="quick-start"/);
   assert.match(html, /get_mutation_guardrail_profile/);
   assert.match(html, /Live Semantic Change Feed/);
-  assert.match(html, /v0\.1\.5/);
+  assert.match(html, /v0\.1\.6/);
   const liveFeed = await fetchLiveScf();
   const expectedScfStatus = `${liveFeed.feed_version} · schema v${liveFeed.schema_version} · ${liveFeed.event_count} events through ${formatScfDate(scfCoverageThrough(liveFeed))}`;
   let statusHtml = html;
@@ -308,7 +310,7 @@ await check("RFC 9727 API Catalog describes the MCP endpoint and linked resource
   assert.ok(Array.isArray(linkset.linkset));
   const api = linkset.linkset.find((item) => item.anchor === urls.mcp);
   assert.ok(api, "Expected the catalog to identify the public MCP endpoint");
-  assert.equal(api["service-desc"]?.[0]?.href, urls.origin + "/schemas/mcp-contract-v0.1.1.json");
+  assert.equal(api["service-desc"]?.[0]?.href, urls.origin + "/schemas/mcp-contract-v0.1.2.json");
   assert.equal(api["service-desc"]?.[0]?.type, "application/json");
   assert.equal(api["service-doc"]?.[0]?.href, urls.origin + "/#tools");
   assert.equal(api["service-meta"]?.[0]?.href, urls.serverCard);
@@ -323,6 +325,9 @@ await check("RFC 9727 API Catalog describes the MCP endpoint and linked resource
   assert.equal(contractResponse.status, 200);
   assert.ok((contractResponse.headers.get("content-type") ?? "").includes("application/json"));
   const contract = await contractResponse.json();
+  assert.equal(contract.version, "0.1.2");
+  assert.ok(contract.tools.some((tool) => tool.name === "search_orkg_records"));
+  assert.ok(contract.tools.some((tool) => tool.name === "get_orkg_record_graph"));
   assert.equal(contract.protocol?.name, "Model Context Protocol");
   assert.equal(contract.protocol?.endpoint, "/mcp");
   assert.equal(contract.protocol?.readOnly, true);
@@ -402,7 +407,7 @@ await check("MCP server discovery advertises protocol and identity", async () =>
 });
 
 let discoveredTools = [];
-await check("tools/list publishes the ten expected read-only tools", async () => {
+await check("tools/list publishes the twelve expected read-only tools", async () => {
   const { response, payload } = await rpc("tools/list");
   assert.equal(response.status, 200);
   discoveredTools = resultOf(payload).tools;
@@ -526,6 +531,19 @@ const toolCases = [
     assert.equal(data.semanticChangeFeed.archiveSnapshot.events, 45);
     assert.equal(data.semanticChangeFeed.archiveSnapshot.coverageThrough, "2026-11-09");
     assert.equal(data.checkedAt, liveFeed.generated_on);
+  }],
+  ["search_orkg_records", { query: "DIO/ODI Reference Model", limit: 5 }, (data) => {
+    assert.ok(data.records.some((record) => record.id === "R2001013"));
+    assert.ok(data.records.every((record) => record.id && typeof record.label === "string"));
+    assert.equal(data.page.number, 0);
+  }],
+  ["get_orkg_record_graph", { resourceId: "R2001013", direction: "both", page: 0, size: 100 }, (data) => {
+    assert.equal(data.resource.id, "R2001013");
+    assert.equal(data.recordUrl, "https://orkg.org/resource/R2001013");
+    assert.ok(data.outgoing.statements.some((statement) => statement.predicate.label === "has part" && statement.object.id === "R2001050"));
+    assert.ok(data.outgoing.statements.some((statement) => statement.predicate.label === "has published version" && statement.object.id === "R2001055"));
+    assert.equal(data.traversalDepth, 1);
+    assert.match(data.traversalNote, /one hop|neighbouring resource/i);
   }]
 ];
 

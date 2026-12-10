@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://mcp.danielberanek.cz/schemas/mcp-contract-v0.1.1.json",
+  "$id": "https://mcp.danielberanek.cz/schemas/mcp-contract-v0.1.2.json",
   "title": "DIO/ODI MCP contract",
-  "description": "Machine-readable manifest of the public read-only DIO/ODI MCP tools, resources, prompt, and supported protocol generations.",
-  "version": "0.1.1",
+  "description": "Machine-readable manifest of the public read-only DIO/ODI MCP tools, resources, prompt, and supported protocol generations, including bounded ORKG publication-graph access.",
+  "version": "0.1.2",
   "protocol": {
     "name": "Model Context Protocol",
     "version": "2026-07-28",
@@ -335,6 +335,76 @@
         "properties": {},
         "additionalProperties": false
       }
+    },
+    {
+      "name": "search_orkg_records",
+      "title": "Search ORKG records",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "outputDescription": "Returns a bounded page of public ORKG resources matched by label substring, including ORKG record IDs and external URIs."
+    },
+    {
+      "name": "get_orkg_record_graph",
+      "title": "Get ORKG record and direct graph relations",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string",
+            "pattern": "^R[0-9]{1,20}$"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "both",
+              "outgoing",
+              "incoming"
+            ],
+            "default": "both"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "outputDescription": "Returns one ORKG resource and one bounded page of direct incoming/outgoing statements. This is one-hop traversal, not a transitive graph query."
     }
   ],
   "resources": [
