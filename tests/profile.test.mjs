@@ -118,7 +118,8 @@ test("machine-readable MCP contract matches the published tool and resource inve
     "get_mutation_guardrail_profile", "get_reconstruction_failure_profile",
     "get_evidence_promotion_contract", "get_commit_boundary_contract",
     "search_concepts", "get_concept", "get_relations", "get_application_mapping",
-    "get_policy_as_code_mapping", "get_reference_status"
+    "get_policy_as_code_mapping", "get_reference_status",
+    "search_orkg_records", "get_orkg_record_graph"
   ];
   assert.deepEqual(manifest.tools.map((x) => x.name), expectedTools);
   assert.deepEqual(manifest.resources.sort(), Object.keys(RESOURCE_DOCS).sort());
