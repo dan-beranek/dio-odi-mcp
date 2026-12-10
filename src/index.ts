@@ -591,10 +591,10 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 <section id="provenance">
 <h2>Versions and provenance</h2>
 <div class="table-wrap"><table><tbody>
-<tr><th>Software</th><td>DIO/ODI MCP v__SERVICE_VERSION__ · <a href="https://doi.org/10.5281/zenodo.24883911">version DOI</a> · <a href="https://doi.org/10.5281/zenodo.24123228">Concept DOI</a> · <a href="https://doi.org/10.5281/zenodo.24123229">previous v0.1.1 record</a></td></tr>
+<tr><th>Software</th><td>DIO/ODI MCP v__SERVICE_VERSION__ · <a href="https://doi.org/10.5281/zenodo.24123228">Concept DOI</a> · <a href="https://doi.org/10.5281/zenodo.24883911">v0.1.5 DOI</a> · <a href="https://doi.org/10.5281/zenodo.24123229">v0.1.1 DOI</a></td></tr>
 <tr><th>Reference Model archive</th><td>v0.9.0 · <a href="https://doi.org/10.5281/zenodo.24085589">10.5281/zenodo.24085589</a></td></tr>
 <tr><th>Reference Vocabulary</th><td>v0.2.2 · <a href="https://vocab.danielberanek.cz/dio-odi/">Canonical SKOS vocabulary</a></td></tr>
-<tr><th>Live Semantic Change Feed</th><td>v0.1.15 · schema v0.2.1 · 63 events through 25 November 2026 · <a href="https://vocab.danielberanek.cz/semantic-change-feed/events.json">Live feed</a></td></tr>
+<tr><th>Live Semantic Change Feed</th><td>v0.1.19 · schema v0.2.1 · 67 events through 10 December 2026 · <a href="https://vocab.danielberanek.cz/semantic-change-feed/events.json">Live feed</a></td></tr>
 <tr><th>Agentic ER mapping</th><td>v0.3.1 · <a href="https://vocab.danielberanek.cz/mappings/agentic-er-architecture/">Derived architecture mapping</a></td></tr>
 <tr><th>Policy-as-Code mapping</th><td>Derived, non-normative · <a href="https://vocab.danielberanek.cz/mappings/commit-boundary-policy/">Mapping for OPA/Rego and Cedar</a></td></tr>
 <tr><th>Research paper</th><td><a href="https://arxiv.org/abs/2610.37407v2">Constraining the Commit Boundary (v2)</a></td></tr>
@@ -711,7 +711,7 @@ export default {
         "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
         name: "cz.danielberanek/dio-odi-mcp",
         title: "DIO/ODI MCP Reference Service",
-        description: "Read-only DIO/ODI MCP reference service for canonical vocabulary, Agentic ER mappings, and public ORKG graph discovery.",
+        description: "Read-only DIO/ODI reference and live ORKG publication-graph service.",
         version: SERVICE_VERSION,
         websiteUrl: "https://mcp.danielberanek.cz/",
         repository: {
