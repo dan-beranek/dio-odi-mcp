@@ -5,8 +5,8 @@ import { readFile } from "node:fs/promises";
 const manifest = JSON.parse(await readFile(new URL("../src/page-metadata.json", import.meta.url), "utf8"));
 const profile = manifest.artifacts.find((artifact) => artifact.profile_id === "dio-odi-mcp-home");
 
-test("MCP exposes one approved homepage profile from registry 2.11.1", () => {
-  assert.equal(manifest.keyword_registry.registry_version, "2.11.1");
+test("MCP exposes one approved homepage profile from registry 2.13.1", () => {
+  assert.equal(manifest.keyword_registry.registry_version, "2.13.1");
   assert.equal(manifest.site.origin, "https://mcp.danielberanek.cz/");
   assert.equal(manifest.artifacts.length, 1);
   assert.equal(profile.status, "canonical-approved");
@@ -45,7 +45,7 @@ test("resolved keywords preserve the complete C0 identity invariant and selected
   assert.ok(profile.resolved_keywords.includes("SKOS"));
   assert.ok(profile.resolved_keywords.includes("provenance"));
   assert.ok(!profile.resolved_keywords.includes("artificial intelligence"));
-  assert.ok(!profile.resolved_keywords.includes("K6 Semantic Connectome"));
+  assert.ok(!profile.resolved_keywords.includes("Semantic Connectome"));
   assert.ok(!profile.resolved_keywords.includes("MVDIO Supervisor"));
 });
 
