@@ -289,7 +289,7 @@ function createServer() {
       description: "Retrieves one public ORKG resource and a bounded page of its direct incoming and/or outgoing statements. Use a resource ID returned by search_orkg_records or a known ORKG ID. The default direction is both. Each call is limited to one graph hop; continue traversal by calling this tool with a neighbouring resource ID from a returned statement. The result preserves statement, subject, predicate, object, resource, and external-URI identifiers. It is read-only and does not create or modify ORKG data.",
       annotations: READ_ONLY_ANNOTATIONS,
       inputSchema: z.object({
-        resourceId: z.string().regex(/^R\\d{1,20}$/).describe("ORKG resource ID, for example R2001013."),
+        resourceId: z.string().regex(/^R\d{1,20}$/).describe("ORKG resource ID, for example R2001013."),
         direction: z.enum(["both", "outgoing", "incoming"]).default("both").describe("Select direct outgoing statements, incoming statements, or both directions."),
         page: z.number().int().min(0).max(20).default(0).describe("Zero-based page number. Pages are bounded to 0–20."),
         size: z.number().int().min(1).max(100).default(50).describe("Statements per direction and page (1–100); defaults to 50.")
@@ -600,7 +600,7 @@ hr { border:0; border-top:1px solid var(--border); margin-block:2rem; }
 <tr><th>Research paper</th><td><a href="https://arxiv.org/abs/2610.37407v2">Constraining the Commit Boundary (v2)</a></td></tr>
 </tbody></table></div>
 <p>Reference Model archive metadata and the live Semantic Change Feed represent distinct versioned states. The service exposes the versions bundled in its snapshot; a later live-feed update does not retroactively modify the archived Reference Model.</p>
-<p>For complete tool schemas, development instructions, tests, deployment notes, and license boundaries, see the <a href="https://github.com/dan-beranek/dio-odi-mcp">source repository</a>, <a href="https://github.com/dan-beranek/dio-odi-mcp/blob/main/README.md">README</a>, and <a href="https://github.com/dan-beranek/dio-odi-mcp/blob/main/schemas/mcp-contract-v0.1.1.json">machine-readable contract</a>.</p>
+<p>For complete tool schemas, development instructions, tests, deployment notes, and license boundaries, see the <a href="https://github.com/dan-beranek/dio-odi-mcp">source repository</a>, <a href="https://github.com/dan-beranek/dio-odi-mcp/blob/main/README.md">README</a>, and <a href="https://github.com/dan-beranek/dio-odi-mcp/blob/main/schemas/mcp-contract-v0.1.2.json">machine-readable contract</a>.</p>
 </section>
 </main>
 <footer class="site-footer">
