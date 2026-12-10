@@ -48,10 +48,17 @@ test("Zenodo and CFF export the complete ordered canonical MCP software keyword 
 
 test("Zenodo description documents the complete v0.1.6 MCP surface and boundaries", () => {
   const description = zenodo.description;
-  const wordCount = description.trim().split(/\s+/).length;
-  const paragraphs = description.split("\n\n").filter((part) => part.trim());
+  const wordCount = description.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
+  const paragraphs = (description.match(/<p>/g) ?? []).length;
+  const headings = (description.match(/<h2>/g) ?? []).length;
+  const listItems = (description.match(/<li>/g) ?? []).length;
   assert.ok(wordCount >= 1000, `Expected a full archival description, received ${wordCount} words`);
-  assert.ok(paragraphs.length >= 12, `Expected distinct paragraphs/sections, received ${paragraphs.length}`);
+  assert.ok(paragraphs >= 10, `Expected HTML paragraphs, received ${paragraphs}`);
+  assert.ok(headings >= 5, `Expected HTML section headings, received ${headings}`);
+  assert.equal(listItems, 12, `Expected all 12 tools as HTML list items, received ${listItems}`);
+  assert.match(description, /<strong>/, "Expected emphasis to use HTML strong tags");
+  assert.match(description, /<code>/, "Expected technical identifiers to use HTML code tags");
+  assert.doesNotMatch(description, /(^|\\n)##\\s|\\*\\*/, "Markdown syntax must not leak into Zenodo metadata");
 
   const requiredTerms = [
     "get_mutation_guardrail_profile", "get_reconstruction_failure_profile",
