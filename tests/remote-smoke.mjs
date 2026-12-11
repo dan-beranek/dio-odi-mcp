@@ -3,6 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
 
 const DEFAULT_BASE_URL = "https://mcp.danielberanek.cz";
+const INDEXNOW_KEY = "53cb3eb8d7a84b4632be58f0f417ca33";
 const PROTOCOL_VERSION = "2026-07-28";
 const EXPECTED_SERVICE_VERSION = "0.1.6";
 const CLIENT_INFO = { name: "dio-odi-mcp-production-smoke", version: "1.0.0" };
@@ -29,7 +30,8 @@ function resolveUrls(raw) {
     sitemap: `${base.origin}${rootPath}/sitemap.xml`,
     llms: `${base.origin}${rootPath}/llms.txt`,
     mcp: `${base.origin}${mcpPath}`,
-    serverCard: `${base.origin}${rootPath}/mcp/server-card`
+    serverCard: `${base.origin}${rootPath}/mcp/server-card`,
+    indexNowKey: `${base.origin}/${INDEXNOW_KEY}.txt`
   };
 }
 
@@ -185,6 +187,18 @@ const EXPECTED_RESOURCES = [
   "dio-odi://mappings/agentic-er",
   "dio-odi://mappings/policy-as-code"
 ];
+
+await check("IndexNow verification key is publicly served", async () => {
+  const response = await fetch(urls.indexNowKey, { signal: AbortSignal.timeout(15000) });
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /text\/plain/i);
+  assert.equal((await response.text()).trim(), INDEXNOW_KEY);
+
+  const head = await fetch(urls.indexNowKey, { method: "HEAD", signal: AbortSignal.timeout(15000) });
+  assert.equal(head.status, 200);
+  assert.match(head.headers.get("content-type") ?? "", /text\/plain/i);
+  assert.equal(await head.text(), "");
+});
 
 await check("public privacy policy is reachable", async () => {
   const response = await fetch(urls.privacy, { signal: AbortSignal.timeout(15000) });
