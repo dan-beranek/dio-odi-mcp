@@ -32,6 +32,7 @@ interface Env {
 }
 
 const SERVICE_VERSION = packageJson.version;
+const INDEXNOW_KEY = "53cb3eb8d7a84b4632be58f0f417ca33";
 const MCP_SOCIAL_IMAGE_URL = "https://mcp.danielberanek.cz/og-image.png";
 const PAGE_PROFILE = PAGE_METADATA.artifacts[0];
 if (!PAGE_PROFILE || PAGE_METADATA.artifacts.length !== 1) throw new Error("Expected exactly one canonical MCP homepage metadata profile");
@@ -654,6 +655,27 @@ function jsonResponse(data: unknown, status = 200, headers?: HeadersInit): Respo
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === `/${INDEXNOW_KEY}.txt`) {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        return new Response("Method Not Allowed", {
+          status: 405,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Allow": "GET, HEAD",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff"
+          }
+        });
+      }
+      return new Response(request.method === "HEAD" ? null : INDEXNOW_KEY + "\n", {
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=3600",
+          "X-Content-Type-Options": "nosniff"
+        }
+      });
+    }
 
     if (url.pathname === "/" && (request.method === "GET" || request.method === "HEAD")) {
       return new Response(request.method === "HEAD" ? null : renderHomePage(), {
