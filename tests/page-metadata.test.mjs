@@ -21,8 +21,8 @@ test("MCP exposes one approved homepage profile from registry 2.13.1", () => {
 
 test("MCP shared identities resolve from the pinned Entity Registry", () => {
   assert.equal(manifest.schema_version, "1.2.0");
-  assert.equal(manifest.entity_registry.version, "0.1.1");
-  assert.equal(manifest.entity_registry.commit, "e9a1262f848628ffb365c1d2b961ba21647ded3a");
+  assert.equal(manifest.entity_registry.version, "0.2.0");
+  assert.equal(manifest.entity_registry.commit, "42729cbee0427d704ed32d7f1867c4b8c803997d");
   assert.equal(manifest.entity_registry.person.id, "https://danielberanek.cz/#person");
   assert.equal(manifest.entity_registry.person.url, "https://danielberanek.cz/od-pultu-az-k-seo-a-copy-s-ostrymi-hroty-profesni-bio/");
   assert.deepEqual(manifest.entity_registry.person.same_as, ["https://orcid.org/0009-0004-0050-0264"]);
