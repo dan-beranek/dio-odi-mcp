@@ -6,9 +6,9 @@
   },
   "entity_registry": {
     "repository": "dan-beranek/dio-odi-entity-registry",
-    "version": "0.1.1",
-    "commit": "e9a1262f848628ffb365c1d2b961ba21647ded3a",
-    "source_url": "https://raw.githubusercontent.com/dan-beranek/dio-odi-entity-registry/e9a1262f848628ffb365c1d2b961ba21647ded3a/entities.json",
+    "version": "0.2.0",
+    "commit": "42729cbee0427d704ed32d7f1867c4b8c803997d",
+    "source_url": "https://raw.githubusercontent.com/dan-beranek/dio-odi-entity-registry/42729cbee0427d704ed32d7f1867c4b8c803997d/entities.json",
     "snapshot_path": "metadata/entity-registry.snapshot.json",
     "person": {
       "id": "https://danielberanek.cz/#person",
